@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-11-29T12:52:41Z_cf5a88a3",
-    "started_at": "2026-11-29T12:52:41Z",
-    "completed_at": "2026-11-29T12:53:51Z",
-    "duration_seconds": 70,
+    "id": "scan_2026-11-29T18:49:24Z_0f6d1ae8",
+    "started_at": "2026-11-29T18:49:24Z",
+    "completed_at": "2026-11-29T18:50:18Z",
+    "duration_seconds": 54,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -30,9 +30,11 @@
     "live_subdomain_count": 1,
     "host_count": 1,
     "service_count": 2,
-    "newest_cert_expiry_days": 66,
+    "newest_cert_expiry_days": 65,
     "top_hosting_org": "Cablevision Systems Corp.",
-    "platforms": []
+    "platforms": [
+      "Microsoft .NET / IIS"
+    ]
   },
   "subdomains": [
     {
@@ -40,13 +42,13 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "manual",
-      "first_discovered": "2026-11-29T12:53:52Z",
-      "last_seen": "2026-11-29T12:53:52Z",
+      "first_discovered": "2026-11-29T18:50:18Z",
+      "last_seen": "2026-11-29T18:50:18Z",
       "tags": [],
       "reachability": {
         "live": true,
-        "http_status": 302,
-        "title": "Object moved"
+        "http_status": 404,
+        "title": "Error"
       },
       "probe_status": {},
       "hosts": [
@@ -87,7 +89,7 @@
             "not_before": "2026-01-02T18:09:45Z",
             "not_after": "2027-02-03T18:09:45Z",
             "self_signed": false,
-            "days_to_expiry": 66
+            "days_to_expiry": 65
           }
         }
       ],
@@ -103,12 +105,17 @@
       },
       "fingerprint": {
         "server": null,
-        "platform_label": null,
+        "platform_label": "Microsoft .NET / IIS",
         "tech": [
           {
             "name": "HSTS",
             "version": null,
             "category": "security"
+          },
+          {
+            "name": "Microsoft ASP.NET",
+            "version": null,
+            "category": "framework"
           }
         ]
       },
@@ -121,7 +128,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-11-29T06:58:18Z_75b51ebc",
+    "since_scan": "scan_2026-11-29T12:52:41Z_cf5a88a3",
     "added": {
       "subdomains": [],
       "services": [],
@@ -139,27 +146,6 @@
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-10-31T18:44:55Z_5a9a91e1",
-      "started_at": "2026-10-31T18:44:55Z",
-      "completed_at": "2026-10-31T18:45:59Z",
-      "subdomain_count": 1,
-      "live_subdomain_count": 1,
-      "host_count": 1,
-      "service_count": 2,
-      "subdomain_names": [
-        "24.157.51.70"
-      ],
-      "ports_by_sub": {
-        "24.157.51.70": {
-          "24.157.51.70": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {}
-    },
     {
       "scan_id": "scan_2026-11-01T01:08:50Z_7b2c3dcd",
       "started_at": "2026-11-01T01:08:50Z",
@@ -2642,6 +2628,27 @@
       "scan_id": "scan_2026-11-29T12:52:41Z_cf5a88a3",
       "started_at": "2026-11-29T12:52:41Z",
       "completed_at": "2026-11-29T12:53:51Z",
+      "subdomain_count": 1,
+      "live_subdomain_count": 1,
+      "host_count": 1,
+      "service_count": 2,
+      "subdomain_names": [
+        "24.157.51.70"
+      ],
+      "ports_by_sub": {
+        "24.157.51.70": {
+          "24.157.51.70": [
+            80,
+            443
+          ]
+        }
+      },
+      "tech_versions": {}
+    },
+    {
+      "scan_id": "scan_2026-11-29T18:49:24Z_0f6d1ae8",
+      "started_at": "2026-11-29T18:49:24Z",
+      "completed_at": "2026-11-29T18:50:18Z",
       "subdomain_count": 1,
       "live_subdomain_count": 1,
       "host_count": 1,
