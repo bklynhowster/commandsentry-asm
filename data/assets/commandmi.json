@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-11-30T00:58:29Z_ae6b9569",
-    "started_at": "2026-11-30T00:58:29Z",
-    "completed_at": "2026-11-30T01:03:45Z",
-    "duration_seconds": 316,
+    "id": "scan_2026-11-30T06:53:38Z_1d46d84c",
+    "started_at": "2026-11-30T06:53:38Z",
+    "completed_at": "2026-11-30T06:58:37Z",
+    "duration_seconds": 299,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -43,8 +43,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "dnsx",
-      "first_discovered": "2026-11-30T01:03:45Z",
-      "last_seen": "2026-11-30T01:03:45Z",
+      "first_discovered": "2026-11-30T06:58:37Z",
+      "last_seen": "2026-11-30T06:58:37Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -112,11 +112,11 @@
           "ns70.domaincontrol.com"
         ],
         "txt": [
-          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
-          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
-          "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
           "MS=ms11147654",
-          "google-site-verification=ZiVaKRBG6JgkKzhGYUF7YWRlYDlBj62kwdnzhnb7g0E"
+          "google-site-verification=ZiVaKRBG6JgkKzhGYUF7YWRlYDlBj62kwdnzhnb7g0E",
+          "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
+          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
+          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
         "dnssec": false
@@ -228,8 +228,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-11-30T01:03:46Z",
-      "last_seen": "2026-11-30T01:03:46Z",
+      "first_discovered": "2026-11-30T06:58:37Z",
+      "last_seen": "2026-11-30T06:58:37Z",
       "tags": [],
       "reachability": {
         "live": false,
@@ -285,8 +285,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-11-30T01:03:46Z",
-      "last_seen": "2026-11-30T01:03:46Z",
+      "first_discovered": "2026-11-30T06:58:37Z",
+      "last_seen": "2026-11-30T06:58:37Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -408,8 +408,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-11-30T01:03:46Z",
-      "last_seen": "2026-11-30T01:03:46Z",
+      "first_discovered": "2026-11-30T06:58:37Z",
+      "last_seen": "2026-11-30T06:58:37Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -477,11 +477,11 @@
           "ns70.domaincontrol.com"
         ],
         "txt": [
-          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
           "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
+          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
           "MS=ms11147654",
-          "google-site-verification=ZiVaKRBG6JgkKzhGYUF7YWRlYDlBj62kwdnzhnb7g0E",
-          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all"
+          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
+          "google-site-verification=ZiVaKRBG6JgkKzhGYUF7YWRlYDlBj62kwdnzhnb7g0E"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
         "dnssec": false
@@ -591,7 +591,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-11-29T18:37:50Z_95e9218c",
+    "since_scan": "scan_2026-11-30T00:58:29Z_ae6b9569",
     "added": {
       "subdomains": [],
       "services": [],
@@ -6757,6 +6757,59 @@
         "jQuery Migrate": "3.4.1",
         "punycode": "1.0.0"
       }
+    },
+    {
+      "scan_id": "scan_2026-11-30T06:53:38Z_1d46d84c",
+      "started_at": "2026-11-30T06:53:38Z",
+      "completed_at": "2026-11-30T06:58:37Z",
+      "subdomain_count": 4,
+      "live_subdomain_count": 4,
+      "host_count": 5,
+      "service_count": 8,
+      "subdomain_names": [
+        "commandmi.com",
+        "ftp.commandmi.com",
+        "pay.commandmi.com",
+        "www.commandmi.com"
+      ],
+      "ports_by_sub": {
+        "commandmi.com": {
+          "15.197.142.173": [
+            80
+          ],
+          "3.33.152.147": [
+            80
+          ]
+        },
+        "ftp.commandmi.com": {},
+        "pay.commandmi.com": {
+          "100.49.0.246": [
+            80,
+            443
+          ],
+          "100.49.110.141": [
+            80,
+            443
+          ]
+        },
+        "www.commandmi.com": {
+          "15.197.142.173": [
+            80
+          ],
+          "3.33.152.147": [
+            80
+          ]
+        }
+      },
+      "tech_versions": {
+        "Bootstrap": "5.1.0",
+        "Mailcheck": "1.1.2",
+        "Slider Revolution": "6.8.1",
+        "WPMU DEV Smush": "4.3.7",
+        "Yoast SEO": "28.9",
+        "jQuery Migrate": "3.4.1",
+        "punycode": "1.0.0"
+      }
     }
   ],
   "dns_readings": {
@@ -6769,12 +6822,12 @@
       ],
       "ns_counted_basis": "everyday",
       "ns_disagreement": null,
-      "read_at": "2026-11-30T00:59:47Z",
+      "read_at": "2026-11-30T06:54:42Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 548,
+          "ttl": 559,
           "values": [
             "15.197.142.173",
             "3.33.152.147"
@@ -6795,7 +6848,7 @@
         "dmarc": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1747,
+          "ttl": 1759,
           "values": [
             "v=DMARC1; p=none; pct=100; rua=mailto:dkimreport@commandcompanies.com; ruf=mailto:dkimalert@commandcompanies.com"
           ]
@@ -6803,7 +6856,7 @@
         "mx": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1747,
+          "ttl": 1758,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -6812,7 +6865,7 @@
         "ns": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 859,
+          "ttl": 682,
           "values": [
             "ns69.domaincontrol.com",
             "ns70.domaincontrol.com"
@@ -6821,7 +6874,7 @@
         "txt": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1747,
+          "ttl": 1759,
           "values": [
             "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
             "MS=ms11147654",
@@ -6846,12 +6899,12 @@
     "ftp.commandmi.com": {
       "name": "ftp.commandmi.com",
       "name_status": "exists",
-      "read_at": "2026-11-30T00:59:47Z",
+      "read_at": "2026-11-30T06:54:42Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1748,
+          "ttl": 1759,
           "values": [
             "208.199.0.161"
           ]
@@ -6898,7 +6951,7 @@
     "pay.commandmi.com": {
       "name": "pay.commandmi.com",
       "name_status": "exists",
-      "read_at": "2026-11-30T00:59:47Z",
+      "read_at": "2026-11-30T06:54:42Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -6982,7 +7035,7 @@
     "www.commandmi.com": {
       "name": "www.commandmi.com",
       "name_status": "exists",
-      "read_at": "2026-11-30T00:59:47Z",
+      "read_at": "2026-11-30T06:54:42Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -6990,7 +7043,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 548,
+          "ttl": 559,
           "values": [
             "15.197.142.173",
             "3.33.152.147"
@@ -7008,7 +7061,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 547,
+          "ttl": 559,
           "values": [
             "commandmi.com"
           ]
@@ -7019,7 +7072,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1747,
+          "ttl": 1758,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -7031,7 +7084,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 859,
+          "ttl": 682,
           "values": [
             "ns69.domaincontrol.com",
             "ns70.domaincontrol.com"
@@ -7043,7 +7096,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1747,
+          "ttl": 1759,
           "values": [
             "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
             "MS=ms11147654",
