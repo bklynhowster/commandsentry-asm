@@ -228,7 +228,8 @@ def test_the_alerter_wires_it_for_the_voice_off_daily_only():
         src = fh.read()
     i = src.index("# KB 12, the Command daily: its own \"still open\" lines")
     block = src[i:src.index("subject = _dd.subject(model, from_name)", i)]
-    assert "if not _voice_on():" in block
+    # 2026-12-03 ("Changes only"): the lines are off in the daily; the code stays, behind the flag
+    assert "if not _voice_on() and DAILY_LISTS_OLD_OPEN:" in block
     assert "_still_open_daily(rows_, names_, changed_, window_end, told, quiet_hosts)" in block
     assert "_dd.with_still_open(model, picks, plain)" in block
     assert "SQL_PLAIN_WHAT" in block
@@ -236,4 +237,5 @@ def test_the_alerter_wires_it_for_the_voice_off_daily_only():
     # the told rows are written only after a send that worked (job 3s), from finalize's told_full
     assert "_told_record(conn, [tuple(r) for r in (finalize.get(\"told_full\") or [])])" in src
     # the voice path (Prodex) keeps its own picks
-    assert "still = _still_open_picks(open_items, changed_ids, window_end, told) if voice_on else []" in src
+    assert ("still = (_still_open_picks(open_items, changed_ids, window_end, told)\n"
+            "                     if voice_on and DAILY_LISTS_OLD_OPEN else [])") in src

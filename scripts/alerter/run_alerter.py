@@ -2077,6 +2077,17 @@ def _slack_on() -> bool:
     return (_env("ALERTER_SLACK", default="") or "").strip().lower() in ("on", "true", "1", "yes")
 
 
+# 2026-12-03, Howie 09:56: "I want the emails to have valuable content, not repetitive garbage.
+# ... I don't need to be told that water is wet over and over and over again." Asked at 10:05
+# whether old open problems that have not changed belong in the daily, he chose "Changes only".
+# Neither daily lists them any more: not the Command daily's "still open" lines (it had cycled
+# through ~75 old items three a day, and came back to the first three on Dec 3) and not the
+# Prodex daily's "Still sitting there" (the same three lines every morning, Nov 25 - Dec 3).
+# The daily says what changed; the Monday weekly and the portal list everything open. This
+# replaces his earlier ask (Nov) for "the two or three worst open things" every morning.
+DAILY_LISTS_OLD_OPEN = False
+
+
 def _still_open_picks(open_items, changed_ids, now, told):
     """The two or three worst open things that are not today's news (Howie, 09:00), worst then
     oldest; `recent` marks one first seen inside two weeks, whose date may be said."""
@@ -2776,8 +2787,8 @@ def main() -> int:
             port_notices=port_notices, own=own,
         )
         # KB 12, the Command daily: its own "still open" lines, in Sentry's voice (the voice path,
-        # Prodex, has its own "Still sitting there" below and is not changed here).
-        if not _voice_on():
+        # Prodex, has its own "Still sitting there" below). Off since 2026-12-03: DAILY_LISTS_OLD_OPEN.
+        if not _voice_on() and DAILY_LISTS_OLD_OPEN:
             quiet_hosts = {r[0] for r in (not_responding or [])}
             rows_ = _soft("open problems (still open)", SQL_OPEN_PROBLEMS)
             names_ = {r[0] for r in sites} | {r[1] for r in rows_}
@@ -2808,7 +2819,8 @@ def main() -> int:
             names = {r[0] for r in sites} | {r[1] for r in open_rows}
             open_items = _open_items(open_rows, names, window_end)
             changed_ids = {f for i in model["do"] + model["ticket"] for f in i.get("finding_ids", [])}
-            still = _still_open_picks(open_items, changed_ids, window_end, told) if voice_on else []
+            still = (_still_open_picks(open_items, changed_ids, window_end, told)
+                     if voice_on and DAILY_LISTS_OLD_OPEN else [])
             selection = {"changed": [], "nudge": []}
             if slack_on:
                 if record:

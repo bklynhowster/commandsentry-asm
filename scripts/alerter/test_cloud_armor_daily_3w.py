@@ -14,7 +14,10 @@ Pins:
   * a named block leaves "unrecognized" and is one good-news line for all its sites, in
     the booked words, in the email and in #on-call;
   * said once: a named site is not also "started blocking", nor a closed firewall finding;
-  * a block that is not (yet) named keeps today's words; old rows are never named.
+  * a block that is not (yet) named keeps today's words; old rows are never named;
+  * 2026-12-03 (Howie 09:56, "I don't need to be told that water is wet over and over"): the
+    named line is news only for a site whose block started in the window, or whose "watching,
+    not blocking" finding closed in it. A site that was already blocking is not said again.
 """
 from __future__ import annotations
 
@@ -113,8 +116,12 @@ def _fixed_waf(host):
             "commandsentry_heavy", T30)
 
 
+def _started():
+    return [_flip("uat.prodexlabs.com"), _flip("bitec.prodexlabs.com")]
+
+
 def test_the_booked_words_in_the_email_and_on_slack_and_they_pass_the_check():
-    m = _model(ra.measured_block_pages([UAT, BITEC]))
+    m = _model(ra.measured_block_pages([UAT, BITEC]), flips=_started())
     assert [d["kind"] for d in m["done"]] == ["guard"] and m["ticket"] == []
     f = dv.facts(m, slack=ds.select(m, [], {}, T30), company="Prodex", day="Friday, October 30")
     fb = dv.fallback(f)
@@ -151,15 +158,32 @@ def test_a_block_not_yet_named_keeps_todays_words():
 
 def test_the_writer_is_told_to_say_the_product_when_the_item_names_it():
     assert 'UNLESS its item names the product' in dv.SYSTEM
-    f = dv.facts(_model(ra.measured_block_pages([UAT])), company="Prodex", day="Friday")
+    f = dv.facts(_model(ra.measured_block_pages([UAT]), flips=[_flip("uat.prodexlabs.com")]),
+                 company="Prodex", day="Friday")
     guard = [it for it in f["items"] if it["kind"] == "guard"][0]
     assert guard["what"].startswith("Google Cloud Armor") and guard["why"].startswith("That's good news")
     assert guard["hosts"] == ["uat.prodexlabs.com"]
 
 
 def test_a_writer_line_that_drops_a_named_host_is_refused():
-    m = _model(ra.measured_block_pages([UAT, BITEC]))
+    m = _model(ra.measured_block_pages([UAT, BITEC]), flips=_started())
     f = dv.facts(m, slack=ds.select(m, [], {}, T30), company="Prodex", day="Friday")
     out = copy.deepcopy(dv.fallback(f))
     out["fixed"] = [{"id": "f1", "text": "Google Cloud Armor is blocking our probes on uat. Good news."}]
     assert any("does not name bitec" in p for p in dv.check(out, f))
+
+
+# ── 2026-12-03: water is wet ─────────────────────────────────────────────────────────────
+def test_a_site_that_was_already_blocking_is_not_news():
+    """l3h-ss and time: Cloud Armor blocked on every weekly rescan for a month (Nov 3, 10, 17,
+    24, Dec 1); each rescan re-announced it. No flip and no closed finding: nothing to say."""
+    m = _model(ra.measured_block_pages([UAT, BITEC]))
+    assert m["done"] == [] and m["ticket"] == []
+    f = dv.facts(m, slack=ds.select(m, [], {}, T30), company="Prodex", day="Thursday")
+    fb = dv.fallback(f)
+    assert "Cloud Armor" not in str(fb) and "blocking" not in str(fb)
+
+
+def test_only_the_site_that_changed_is_named():
+    m = _model(ra.measured_block_pages([UAT, BITEC]), flips=[_flip("uat.prodexlabs.com")])
+    assert [(d["kind"], d.get("sites")) for d in m["done"]] == [("guard", ["uat.prodexlabs.com"])]
