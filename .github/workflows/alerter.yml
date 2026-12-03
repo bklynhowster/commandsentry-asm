@@ -25,10 +25,25 @@ name: Daily posture digest
 # narrow the recipients to some of ALERTER_TO; run_alerter.py refuses any address
 # that is not already on it.
 
+# 2026-12-03 — THE MORNING EMAIL NO LONGER DEPENDS ON THIS TIMER. GitHub skipped the
+# 12:00 run on Dec 2 and Dec 3 in both repos (nothing failed; it never started). Howie,
+# 08:11: "I want you to implement a sustainable remediation of this problem." Three layers:
+#   1. The portal's tick (cron-job.org, every 10 min, /api/scan-tick) starts this job from
+#      12:20 UTC whenever today's daily (and on Monday the weekly) has not been built
+#      (portal src/lib/morning-digest.ts), with once_a_day=true.
+#   2. A second cron for each, off the top of the hour (":37", ":42"), in case the first
+#      is dropped.
+#   3. Every scheduled run, and every run the tick starts, passes --once-a-day: the alerter
+#      builds nothing if today's digest of that kind was already built since 11:00 UTC. So
+#      a late GitHub run, a backup cron or a second tick can never send the morning email
+#      twice, and on Monday the weekly waits until the daily is built.
+#   A run by hand from the Actions tab is unchanged (once_a_day defaults to false).
 on:
   schedule:
     - cron: "0 12 * * *"     # the daily list
     - cron: "5 12 * * 1"     # the Monday weekly
+    - cron: "37 12 * * *"    # the daily's backup (skipped if the daily was built)
+    - cron: "42 12 * * 1"    # the weekly's backup (skipped if the weekly was built)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -47,6 +62,10 @@ on:
         description: "Test send only: some of ALERTER_TO, comma-separated (blank = all)"
         required: false
         default: ""
+      once_a_day:
+        description: "Build nothing if today's digest of this kind was already built (the portal's tick sets true)"
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -104,6 +123,7 @@ jobs:
           IN_DRY_RUN:          ${{ github.event.inputs.dry_run }}
           IN_KIND:             ${{ github.event.inputs.kind }}
           IN_PREVIEW:          ${{ github.event.inputs.preview }}
+          IN_ONCE_A_DAY:       ${{ github.event.inputs.once_a_day }}
           ALERTER_PREVIEW_TO:  ${{ github.event.inputs.preview_to }}
           #
           # ⚠️ THE `||` FALLBACKS BELOW ARE COMMAND-ONLY AND MUST NOT BE COPIED
@@ -139,11 +159,13 @@ jobs:
         run: |
           args=()
           if [ "$EVENT_NAME" = "schedule" ]; then
-            if [ "$EVENT_SCHEDULE" = "5 12 * * 1" ]; then args+=(--weekly); fi
+            if [ "$EVENT_SCHEDULE" = "5 12 * * 1" ] || [ "$EVENT_SCHEDULE" = "42 12 * * 1" ]; then args+=(--weekly); fi
+            args+=(--once-a-day)
           else
             if [ "$IN_KIND" = "weekly" ]; then args+=(--weekly); fi
             if [ "$IN_PREVIEW" = "true" ]; then args+=(--preview); fi
             if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+            if [ "$IN_ONCE_A_DAY" = "true" ]; then args+=(--once-a-day); fi
           fi
           echo "run_alerter.py ${args[*]}"
           python scripts/alerter/run_alerter.py "${args[@]}"

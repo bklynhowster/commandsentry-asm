@@ -12,7 +12,9 @@ name: Send approved digest
 #
 # When: the portal fires this the moment Howie presses Send (workflow_dispatch, the same token
 # it already uses to start scans), and it also runs every 10 minutes as the backstop. A run
-# with nothing approved reads one row and exits. Its log names no address and no token (this
+# with nothing approved reads one row and exits. 2026-12-03: GitHub's timer is not a reliable
+# backstop (it skipped this job for most of Dec 2 and 3), so the portal's tick also starts it
+# whenever an approval has waited more than 3 minutes (portal src/lib/morning-digest.ts). Its log names no address and no token (this
 # repo's Actions logs are public).
 #
 # ⚠ Command's identity fallbacks below are the same literals as alerter.yml's and, like those,
