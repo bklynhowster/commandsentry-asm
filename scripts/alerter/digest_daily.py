@@ -1089,7 +1089,12 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
         if len(r) > 5 and r[5]:
             guard.setdefault(r[5], {}).setdefault(site_of(r[0], names), r)
     guarded = {s for by in guard.values() for s in by}
-    blocking_now = {site_of(r[0], names) for r in enforcement_flips if r[4]} | guarded
+    started_now = {site_of(r[0], names) for r in enforcement_flips if r[4]}
+    blocking_now = started_now | guarded
+    # A named guard is news only where something changed in this window: its block started
+    # (a flip), or its "watching, not blocking" firewall finding closed (2026-12-03, below).
+    guard_news = started_now | {x for g in group_problems(fixed_problems, names)
+                                if g.get("family") in WAF_FAMILIES for x in g["sites"]}
     for g in group_problems(fixed_problems, names)[:8]:
         if g.get("family") in WAF_FAMILIES and blocking_now:
             g = dict(g, sites=[s for s in g["sites"] if s not in blocking_now])
@@ -1107,7 +1112,15 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
                      "lines": [f"{r[0]}: stopped answering {_day(r[4])}, answering again {_day(r[3])}"
                                for r in came_back]})
     for product, by in sorted(guard.items()):         # 3w: the named guard line (above)
-        gs = sorted(by)
+        # 2026-12-03 (Howie, 09:56: "I don't need to be told that water is wet over and over
+        # and over again"). A site that was already blocking is not news: every weekly rescan
+        # of l3h-ss and time re-announced Cloud Armor for a month (blocked Nov 3, 10, 17, 24,
+        # Dec 1). The line names only a site whose block STARTED in this window (a flip: the
+        # test before got through, or this was its first test) or whose "watching, not
+        # blocking" finding closed in it.
+        gs = sorted(x for x in by if x in guard_news)
+        if not gs:
+            continue
         done.append({"kind": "guard", "product": product,
                      "title": GUARD_WORDS[product]["what"],
                      "why": GUARD_WORDS[product]["why"],
