@@ -1807,6 +1807,70 @@ PREVIEW_HOURS = 24
 PREVIEW_PREFIX = "Preview: "
 
 
+# ---------------------------------------------------------------------------
+# 2026-12-03 — ONE MORNING EMAIL A DAY, however many things start this job
+# ---------------------------------------------------------------------------
+# GitHub's timer skipped the 12:00 UTC digest on Dec 2 and Dec 3 in both repos. The portal's
+# tick now starts alerter.yml when today's digest is missing, a second cron backs up the
+# first, and GitHub's own run may still come late. --once-a-day is what keeps that to one
+# email: it builds nothing if today's digest of this kind was already built (or sent by a
+# run that writes no approval row) since 11:00 UTC, and the weekly waits for the daily.
+# Three failed builds in a day also count as done: tomorrow's email covers the day.
+# Every scheduled run and every run the tick starts passes it; a run by hand does not.
+ONCE_A_DAY_START_HOUR_UTC = 11
+ONCE_A_DAY_MAX_FAILED = 3
+
+SQL_ONCE_BUILT = """
+SELECT count(*) FILTER (WHERE status <> 'failed'), count(*) FILTER (WHERE status = 'failed')
+  FROM public.digest_pending
+ WHERE kind = %s AND built_at >= %s
+"""
+
+SQL_ONCE_SENT_RUNS = """
+SELECT count(*) FROM meta_alerter_runs
+ WHERE alerter_name = %s AND status = 'success' AND window_end >= %s
+"""
+
+
+def once_a_day_since(now: datetime) -> datetime:
+    """The most recent 11:00 UTC at or before `now` (the portal's tick uses the same boundary)."""
+    start = now.astimezone(timezone.utc).replace(hour=ONCE_A_DAY_START_HOUR_UTC, minute=0,
+                                                 second=0, microsecond=0)
+    return start if start <= now else start - timedelta(days=1)
+
+
+def _once_done(cur, kind: str, name: str, since: datetime) -> bool:
+    cur.execute(SQL_ONCE_BUILT, (kind, since))
+    built, failed = cur.fetchone()
+    cur.execute(SQL_ONCE_SENT_RUNS, (name, since))
+    (runs,) = cur.fetchone()
+    return bool(built) or bool(runs) or int(failed or 0) >= ONCE_A_DAY_MAX_FAILED
+
+
+def once_a_day_skip(conn, *, weekly: bool, name: str, daily_name: str,
+                    now: datetime) -> str | None:
+    """Why this run should build nothing, or None to go ahead.
+
+    A read that fails goes ahead (the old behaviour: one email too many beats none)."""
+    since = once_a_day_since(now)
+    try:
+        with conn.cursor() as cur:
+            if weekly and not _once_done(cur, "daily", daily_name, since):
+                return "today's daily has not been built yet; the weekly waits for it"
+            kind = "weekly" if weekly else "daily"
+            if _once_done(cur, kind, name, since):
+                return f"today's {kind} was already built (since {since:%Y-%m-%d %H:%M} UTC); nothing to do"
+        return None
+    except Exception as e:  # noqa: BLE001 — the guard must never stop a digest on its own
+        try:
+            conn.rollback()
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"::warning::once-a-day check could not read the database ({type(e).__name__}); "
+              f"building the digest as before", file=sys.stderr)
+        return None
+
+
 def preview_recipients(to_addrs: list[str], preview_raw: str | None) -> tuple[list[str], str]:
     """Who a test send goes to. Empty ALERTER_PREVIEW_TO -> the instance's own list.
     Otherwise ONLY NARROWING: every address must already be on ALERTER_TO, compared
@@ -2468,6 +2532,9 @@ def main() -> int:
     ap.add_argument("--preview", action="store_true",
                     help="a test send: last 24 h (7 days with --weekly), sent now, nothing "
                          "written; ALERTER_PREVIEW_TO may narrow the recipients")
+    ap.add_argument("--once-a-day", action="store_true",
+                    help="build nothing if today's digest of this kind was already built since "
+                         "11:00 UTC (scheduled runs and the portal's tick; 2026-12-03)")
     ap.add_argument("--send-approved", action="store_true",
                     help="digest-send.yml: send every digest Howie approved to the others, then "
                          "record it (approval.py)")
@@ -2556,6 +2623,13 @@ def main() -> int:
     gate = bool(record and others)
 
     with psycopg.connect(dsn, autocommit=False) as conn:
+        if args.once_a_day and record:
+            why = once_a_day_skip(conn, weekly=args.weekly, name=name,
+                                  daily_name=_env("ALERTER_NAME", default="daily_digest") or "daily_digest",
+                                  now=datetime.now(tz=timezone.utc))
+            if why:
+                print(f"once a day: {why}")
+                return 0
         if args.weekly:
             return _run_weekly(conn, args=args, record=record, name=name, to_addrs=to_addrs,
                                api_key=api_key, from_addr=from_addr, from_name=from_name,
