@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-05T07:44:00Z_af22c3da",
-    "started_at": "2026-12-05T07:44:00Z",
-    "completed_at": "2026-12-05T07:45:28Z",
-    "duration_seconds": 88,
+    "id": "scan_2026-12-05T20:51:30Z_70c2e6de",
+    "started_at": "2026-12-05T20:51:30Z",
+    "completed_at": "2026-12-05T20:54:04Z",
+    "duration_seconds": 154,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -30,7 +30,7 @@
     "live_subdomain_count": 1,
     "host_count": 1,
     "service_count": 2,
-    "newest_cert_expiry_days": 60,
+    "newest_cert_expiry_days": null,
     "top_hosting_org": "Cablevision Systems Corp.",
     "platforms": []
   },
@@ -40,8 +40,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "manual",
-      "first_discovered": "2026-12-05T07:45:28Z",
-      "last_seen": "2026-12-05T07:45:28Z",
+      "first_discovered": "2026-12-05T20:54:04Z",
+      "last_seen": "2026-12-05T20:54:04Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -78,16 +78,8 @@
           "banner": null,
           "tls": true,
           "cert": {
-            "subject": "CN=*.commandcommcentral.com, O=Strategic Content Imaging, L=Secaucus, ST=New Jersey, C=US",
-            "issuer": "CN=Go Daddy Secure Certificate Authority - G2, OU=http://certs.godaddy.com/repository/, O=GoDaddy.com\\, Inc., L=Scottsdale, ST=Arizona, C=US",
-            "san": [
-              "*.commandcommcentral.com",
-              "commandcommcentral.com"
-            ],
-            "not_before": "2026-01-02T18:09:44Z",
-            "not_after": "2027-02-03T18:09:44Z",
-            "self_signed": false,
-            "days_to_expiry": 60
+            "not_after": "2027-02-03 18:09",
+            "self_signed": false
           }
         }
       ],
@@ -115,7 +107,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-04T21:17:21Z_56955bde",
+    "since_scan": "scan_2026-12-05T07:44:00Z_af22c3da",
     "added": {
       "subdomains": [],
       "services": [],
@@ -133,27 +125,6 @@
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-03T06:53:51Z_a8f5bf09",
-      "started_at": "2026-11-03T06:53:51Z",
-      "completed_at": "2026-11-03T06:55:46Z",
-      "subdomain_count": 1,
-      "live_subdomain_count": 1,
-      "host_count": 1,
-      "service_count": 2,
-      "subdomain_names": [
-        "24.38.70.14"
-      ],
-      "ports_by_sub": {
-        "24.38.70.14": {
-          "24.38.70.14": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {}
-    },
     {
       "scan_id": "scan_2026-11-03T12:50:40Z_28ae2130",
       "started_at": "2026-11-03T12:50:40Z",
@@ -2635,6 +2606,27 @@
       "scan_id": "scan_2026-12-05T07:44:00Z_af22c3da",
       "started_at": "2026-12-05T07:44:00Z",
       "completed_at": "2026-12-05T07:45:28Z",
+      "subdomain_count": 1,
+      "live_subdomain_count": 1,
+      "host_count": 1,
+      "service_count": 2,
+      "subdomain_names": [
+        "24.38.70.14"
+      ],
+      "ports_by_sub": {
+        "24.38.70.14": {
+          "24.38.70.14": [
+            80,
+            443
+          ]
+        }
+      },
+      "tech_versions": {}
+    },
+    {
+      "scan_id": "scan_2026-12-05T20:51:30Z_70c2e6de",
+      "started_at": "2026-12-05T20:51:30Z",
+      "completed_at": "2026-12-05T20:54:04Z",
       "subdomain_count": 1,
       "live_subdomain_count": 1,
       "host_count": 1,

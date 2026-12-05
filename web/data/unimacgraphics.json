@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-05T07:19:23Z_3f0e3ae8",
-    "started_at": "2026-12-05T07:19:23Z",
-    "completed_at": "2026-12-05T07:26:41Z",
-    "duration_seconds": 438,
+    "id": "scan_2026-12-05T20:20:22Z_f66ff7db",
+    "started_at": "2026-12-05T20:20:22Z",
+    "completed_at": "2026-12-05T20:29:25Z",
+    "duration_seconds": 543,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -30,9 +30,9 @@
   "summary": {
     "subdomain_count": 20,
     "live_subdomain_count": 20,
-    "host_count": 8,
-    "service_count": 60,
-    "newest_cert_expiry_days": 76,
+    "host_count": 7,
+    "service_count": 58,
+    "newest_cert_expiry_days": 51,
     "top_hosting_org": "Automattic, Inc",
     "platforms": [
       "Microsoft .NET / IIS",
@@ -45,8 +45,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "dnsx",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -129,7 +129,7 @@
             "not_before": "2026-11-21T11:31:17Z",
             "not_after": "2027-02-19T11:31:16Z",
             "self_signed": false,
-            "days_to_expiry": 76
+            "days_to_expiry": 75
           }
         },
         {
@@ -177,14 +177,14 @@
             "not_before": "2026-11-21T11:31:17Z",
             "not_after": "2027-02-19T11:31:16Z",
             "self_signed": false,
-            "days_to_expiry": 76
+            "days_to_expiry": 75
           }
         }
       ],
       "dns": {
         "a": [
-          "199.16.172.68",
-          "199.16.173.113"
+          "199.16.173.113",
+          "199.16.172.68"
         ],
         "aaaa": [],
         "cname": null,
@@ -196,12 +196,12 @@
           "ns-1743.awsdns-25.co.uk"
         ],
         "txt": [
-          "MS=ms33269626",
-          "k15vdsovvom4v46fi4r4rivts6",
           "sek942qd3nt1s4lqh1h2ovmmai",
+          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
+          "MS=ms33269626",
           "2o6gse9gno2mv04ik7f14kssfq",
-          "0ed1fe018aac4d05e88dc74bd3846c05d7d9dc66d1",
-          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all"
+          "k15vdsovvom4v46fi4r4rivts6",
+          "0ed1fe018aac4d05e88dc74bd3846c05d7d9dc66d1"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
         "dnssec": false
@@ -308,8 +308,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -372,7 +372,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -400,230 +400,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
-          }
-        }
-      ],
-      "dns": {
-        "a": [
-          "199.16.172.68",
-          "199.16.173.113"
-        ],
-        "aaaa": [],
-        "cname": null,
-        "mx": [],
-        "ns": [],
-        "txt": [],
-        "spf": null,
-        "dnssec": false
-      },
-      "fingerprint": {
-        "server": "nginx",
-        "platform_label": null,
-        "tech": [
-          {
-            "name": "Nginx",
-            "version": null,
-            "category": "webserver"
-          }
-        ]
-      },
-      "waf": {
-        "detected": true,
-        "vendor": "None",
-        "confidence": "high"
-      }
-    },
-    {
-      "name": "ftp.unimacgraphics.com",
-      "alive": true,
-      "is_root": false,
-      "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
-      "tags": [],
-      "reachability": {
-        "live": true,
-        "http_status": 200,
-        "title": "Server Login"
-      },
-      "probe_status": {
-        "naabu": {
-          "ok": true
-        },
-        "httpx_tech": {
-          "ok": true
-        }
-      },
-      "hosts": [
-        {
-          "ip": "208.199.0.160",
-          "asn": "AS701",
-          "asn_org": "Verizon Business",
-          "country": "US",
-          "region": "New York",
-          "city": "New York City",
-          "reverse_dns": null,
-          "is_private": false
-        }
-      ],
-      "services": [
-        {
-          "ip": "208.199.0.160",
-          "port": 22,
-          "protocol": "tcp",
-          "service": "ssh",
-          "banner": "SSH-2.0-1.82_sshlib",
-          "tls": false
-        },
-        {
-          "ip": "208.199.0.160",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=*.unimacgraphics.com",
-            "issuer": "CN=GoDaddy TLS Intermediate CA DV - R1v1, O=GoDaddy.com, C=US",
-            "san": [
-              "*.unimacgraphics.com",
-              "unimacgraphics.com"
-            ],
-            "not_before": "2026-09-25T18:01:02Z",
-            "not_after": "2027-04-11T18:01:02Z",
-            "self_signed": false,
-            "days_to_expiry": 127
-          }
-        }
-      ],
-      "dns": {
-        "a": [
-          "208.199.0.160"
-        ],
-        "aaaa": [],
-        "cname": null,
-        "mx": [],
-        "ns": [],
-        "txt": [],
-        "spf": null,
-        "dnssec": false
-      },
-      "fingerprint": {
-        "server": null,
-        "platform_label": null,
-        "tech": [
-          {
-            "name": "jQuery",
-            "version": "1.4.2",
-            "category": "frontend"
-          }
-        ]
-      },
-      "waf": {
-        "detected": true,
-        "vendor": "Generic",
-        "confidence": "high"
-      }
-    },
-    {
-      "name": "mail.unimacgraphics.com",
-      "alive": true,
-      "is_root": false,
-      "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
-      "tags": [],
-      "reachability": {
-        "live": true,
-        "http_status": 404,
-        "title": null
-      },
-      "probe_status": {
-        "naabu": {
-          "ok": true
-        },
-        "httpx_tech": {
-          "ok": true
-        }
-      },
-      "hosts": [
-        {
-          "ip": "199.16.172.68",
-          "asn": "AS2635",
-          "asn_org": "Automattic, Inc",
-          "country": "US",
-          "region": "California",
-          "city": "San Francisco",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "199.16.173.113",
-          "asn": "AS2635",
-          "asn_org": "Automattic, Inc",
-          "country": "US",
-          "region": "California",
-          "city": "San Francisco",
-          "reverse_dns": null,
-          "is_private": false
-        }
-      ],
-      "services": [
-        {
-          "ip": "199.16.172.68",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "199.16.172.68",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=pressable.com",
-            "issuer": "CN=YE2, O=Let's Encrypt, C=US",
-            "san": [
-              "*.pressable.com",
-              "pressable.com"
-            ],
-            "not_before": "2026-11-26T19:45:21Z",
-            "not_after": "2027-02-24T19:45:20Z",
-            "self_signed": false,
-            "days_to_expiry": 81
-          }
-        },
-        {
-          "ip": "199.16.173.113",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "199.16.173.113",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=pressable.com",
-            "issuer": "CN=YE2, O=Let's Encrypt, C=US",
-            "san": [
-              "*.pressable.com",
-              "pressable.com"
-            ],
-            "not_before": "2026-11-26T19:45:21Z",
-            "not_after": "2027-02-24T19:45:20Z",
-            "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
@@ -658,12 +435,200 @@
       }
     },
     {
+      "name": "ftp.unimacgraphics.com",
+      "alive": true,
+      "is_root": false,
+      "discovered_via": "subfinder",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
+      "tags": [],
+      "reachability": {
+        "live": false,
+        "http_status": null,
+        "title": null
+      },
+      "probe_status": {
+        "naabu": {
+          "ok": true
+        },
+        "httpx_tech": {
+          "ok": true
+        }
+      },
+      "hosts": [
+        {
+          "ip": "208.199.0.160",
+          "asn": "AS701",
+          "asn_org": "Verizon Business",
+          "country": "US",
+          "region": "New York",
+          "city": "New York City",
+          "reverse_dns": null,
+          "is_private": false
+        }
+      ],
+      "services": [],
+      "dns": {
+        "a": [
+          "208.199.0.160"
+        ],
+        "aaaa": [],
+        "cname": null,
+        "mx": [],
+        "ns": [],
+        "txt": [],
+        "spf": null,
+        "dnssec": false
+      },
+      "fingerprint": {
+        "server": null,
+        "platform_label": null,
+        "tech": []
+      },
+      "waf": {
+        "detected": false,
+        "vendor": null,
+        "confidence": "unknown"
+      }
+    },
+    {
+      "name": "mail.unimacgraphics.com",
+      "alive": true,
+      "is_root": false,
+      "discovered_via": "subfinder",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
+      "tags": [],
+      "reachability": {
+        "live": true,
+        "http_status": 404,
+        "title": null
+      },
+      "probe_status": {
+        "naabu": {
+          "ok": true
+        },
+        "httpx_tech": {
+          "ok": true
+        }
+      },
+      "hosts": [
+        {
+          "ip": "199.16.172.68",
+          "asn": "AS2635",
+          "asn_org": "Automattic, Inc",
+          "country": "US",
+          "region": "California",
+          "city": "San Francisco",
+          "reverse_dns": null,
+          "is_private": false
+        },
+        {
+          "ip": "199.16.173.113",
+          "asn": "AS2635",
+          "asn_org": "Automattic, Inc",
+          "country": "US",
+          "region": "California",
+          "city": "San Francisco",
+          "reverse_dns": null,
+          "is_private": false
+        }
+      ],
+      "services": [
+        {
+          "ip": "199.16.172.68",
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "banner": null,
+          "tls": false
+        },
+        {
+          "ip": "199.16.172.68",
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "banner": null,
+          "tls": true,
+          "cert": {
+            "subject": "CN=pressable.com",
+            "issuer": "CN=YE2, O=Let's Encrypt, C=US",
+            "san": [
+              "*.pressable.com",
+              "pressable.com"
+            ],
+            "not_before": "2026-11-26T19:45:21Z",
+            "not_after": "2027-02-24T19:45:20Z",
+            "self_signed": false,
+            "days_to_expiry": 80
+          }
+        },
+        {
+          "ip": "199.16.173.113",
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "banner": null,
+          "tls": false
+        },
+        {
+          "ip": "199.16.173.113",
+          "port": 443,
+          "protocol": "tcp",
+          "service": "https",
+          "banner": null,
+          "tls": true,
+          "cert": {
+            "subject": "CN=pressable.com",
+            "issuer": "CN=YE2, O=Let's Encrypt, C=US",
+            "san": [
+              "*.pressable.com",
+              "pressable.com"
+            ],
+            "not_before": "2026-11-26T19:45:21Z",
+            "not_after": "2027-02-24T19:45:20Z",
+            "self_signed": false,
+            "days_to_expiry": 80
+          }
+        }
+      ],
+      "dns": {
+        "a": [
+          "199.16.172.68",
+          "199.16.173.113"
+        ],
+        "aaaa": [],
+        "cname": null,
+        "mx": [],
+        "ns": [],
+        "txt": [],
+        "spf": null,
+        "dnssec": false
+      },
+      "fingerprint": {
+        "server": "nginx",
+        "platform_label": null,
+        "tech": [
+          {
+            "name": "Nginx",
+            "version": null,
+            "category": "webserver"
+          }
+        ]
+      },
+      "waf": {
+        "detected": true,
+        "vendor": "None",
+        "confidence": "high"
+      }
+    },
+    {
       "name": "myorders-test.unimacgraphics.com",
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -768,8 +733,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -874,8 +839,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -919,10 +884,9 @@
           "banner": null,
           "tls": true,
           "cert": {
-            "subject": "CN=stamp2.login.microsoftonline.com, O=Microsoft Corporation, L=Redmond, ST=Washington, C=US",
-            "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1, O=DigiCert Inc, C=US",
+            "subject": "CN=stamp2.login.microsoftonline.com, O=Microsoft Corporation, L=Redmond, ST=WA, C=US",
+            "issuer": "CN=Microsoft TLS G2 RSA CA OCSP 16, O=Microsoft Corporation, C=US",
             "san": [
-              "stamp2.login.microsoftonline.com",
               "login.microsoftonline-int.com",
               "login.microsoftonline-p.com",
               "login.microsoftonline.com",
@@ -930,12 +894,13 @@
               "login2.microsoftonline.com",
               "loginex.microsoftonline-int.com",
               "loginex.microsoftonline.com",
-              "stamp2.login.microsoftonline-int.com"
+              "stamp2.login.microsoftonline-int.com",
+              "stamp2.login.microsoftonline.com"
             ],
-            "not_before": "2026-12-02T00:00:00Z",
-            "not_after": "2027-03-12T23:59:59Z",
+            "not_before": "2026-12-01T23:53:37Z",
+            "not_after": "2027-03-11T22:53:37Z",
             "self_signed": false,
-            "days_to_expiry": 97
+            "days_to_expiry": 96
           }
         }
       ],
@@ -973,8 +938,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1031,10 +996,10 @@
               "loginex.microsoftonline.com",
               "stamp2.login.microsoftonline-int.com"
             ],
-            "not_before": "2026-12-01T00:00:00Z",
-            "not_after": "2027-03-11T23:59:59Z",
+            "not_before": "2026-10-17T00:00:00Z",
+            "not_after": "2027-01-25T23:59:59Z",
             "self_signed": false,
-            "days_to_expiry": 96
+            "days_to_expiry": 51
           }
         }
       ],
@@ -1072,8 +1037,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1136,7 +1101,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -1164,7 +1129,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
@@ -1203,8 +1168,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1267,7 +1232,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -1295,7 +1260,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
@@ -1334,8 +1299,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1440,8 +1405,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:25Z",
+      "last_seen": "2026-12-05T20:29:25Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1458,49 +1423,39 @@
       },
       "hosts": [
         {
-          "ip": "150.171.109.73",
+          "ip": "150.171.110.145",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
-          "region": "Virginia",
-          "city": "Leesburg",
+          "region": "Washington",
+          "city": "Quincy",
           "reverse_dns": null,
           "is_private": false
         },
         {
-          "ip": "150.171.110.194",
+          "ip": "2603:1061:14:193::1",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
-          "region": "Iowa",
-          "city": "Des Moines",
+          "region": "Washington",
+          "city": "Redmond",
           "reverse_dns": null,
           "is_private": false
         },
         {
-          "ip": "2603:1061:14:47::1",
+          "ip": "2603:1061:14:194::1",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
-          "region": "Virginia",
-          "city": "Leesburg",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1061:14:75::1",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Virginia",
-          "city": "Leesburg",
+          "region": "Oregon",
+          "city": "Hillsboro",
           "reverse_dns": null,
           "is_private": false
         }
       ],
       "services": [
         {
-          "ip": "150.171.109.73",
+          "ip": "150.171.110.145",
           "port": 80,
           "protocol": "tcp",
           "service": "http",
@@ -1508,7 +1463,7 @@
           "tls": false
         },
         {
-          "ip": "150.171.109.73",
+          "ip": "150.171.110.145",
           "port": 443,
           "protocol": "tcp",
           "service": "https",
@@ -1529,10 +1484,10 @@
       ],
       "dns": {
         "a": [
-          "150.171.110.194"
+          "150.171.110.145"
         ],
         "aaaa": [
-          "2603:1061:14:75::1"
+          "2603:1061:14:194::1"
         ],
         "cname": "portal-tims-hwe9g3dbgbbnakc8.z03.azurefd.net",
         "mx": [],
@@ -1568,8 +1523,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1674,8 +1629,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1795,8 +1750,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1859,7 +1814,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -1887,14 +1842,14 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
       "dns": {
         "a": [
-          "199.16.173.113",
-          "199.16.172.68"
+          "199.16.172.68",
+          "199.16.173.113"
         ],
         "aaaa": [],
         "cname": null,
@@ -1926,8 +1881,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1990,7 +1945,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -2018,14 +1973,14 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
       "dns": {
         "a": [
-          "199.16.173.113",
-          "199.16.172.68"
+          "199.16.172.68",
+          "199.16.173.113"
         ],
         "aaaa": [],
         "cname": null,
@@ -2057,8 +2012,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -2141,7 +2096,7 @@
             "not_before": "2026-11-21T11:31:17Z",
             "not_after": "2027-02-19T11:31:16Z",
             "self_signed": false,
-            "days_to_expiry": 76
+            "days_to_expiry": 75
           }
         },
         {
@@ -2189,7 +2144,7 @@
             "not_before": "2026-11-21T11:31:17Z",
             "not_after": "2027-02-19T11:31:16Z",
             "self_signed": false,
-            "days_to_expiry": 76
+            "days_to_expiry": 75
           }
         }
       ],
@@ -2208,12 +2163,12 @@
           "ns-1743.awsdns-25.co.uk"
         ],
         "txt": [
-          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
           "MS=ms33269626",
-          "2o6gse9gno2mv04ik7f14kssfq",
           "k15vdsovvom4v46fi4r4rivts6",
+          "sek942qd3nt1s4lqh1h2ovmmai",
+          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
           "0ed1fe018aac4d05e88dc74bd3846c05d7d9dc66d1",
-          "sek942qd3nt1s4lqh1h2ovmmai"
+          "2o6gse9gno2mv04ik7f14kssfq"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
         "dnssec": false
@@ -2320,8 +2275,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -2384,7 +2339,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -2412,14 +2367,14 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
       "dns": {
         "a": [
-          "199.16.172.68",
-          "199.16.173.113"
+          "199.16.173.113",
+          "199.16.172.68"
         ],
         "aaaa": [],
         "cname": null,
@@ -2451,13 +2406,13 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
-        "http_status": 404,
-        "title": null
+        "http_status": 403,
+        "title": "403 Forbidden"
       },
       "probe_status": {
         "naabu": {
@@ -2515,7 +2470,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         },
         {
@@ -2543,7 +2498,7 @@
             "not_before": "2026-11-26T19:45:21Z",
             "not_after": "2027-02-24T19:45:20Z",
             "self_signed": false,
-            "days_to_expiry": 81
+            "days_to_expiry": 80
           }
         }
       ],
@@ -2582,8 +2537,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-05T07:26:41Z",
-      "last_seen": "2026-12-05T07:26:41Z",
+      "first_discovered": "2026-12-05T20:29:26Z",
+      "last_seen": "2026-12-05T20:29:26Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -2686,8 +2641,39 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-04T20:43:26Z_709ea802",
+    "since_scan": "scan_2026-12-05T07:19:23Z_3f0e3ae8",
     "added": {
+      "subdomains": [],
+      "services": [
+        {
+          "subdomain": "portal-tims.unimacgraphics.com",
+          "ip": "150.171.110.145",
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "portal-tims.unimacgraphics.com",
+          "ip": "150.171.110.145",
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ],
+      "hosts": [
+        {
+          "subdomain": "portal-tims.unimacgraphics.com",
+          "ip": "150.171.110.145"
+        },
+        {
+          "subdomain": "portal-tims.unimacgraphics.com",
+          "ip": "2603:1061:14:193::1"
+        },
+        {
+          "subdomain": "portal-tims.unimacgraphics.com",
+          "ip": "2603:1061:14:194::1"
+        }
+      ]
+    },
+    "removed": {
       "subdomains": [],
       "services": [
         {
@@ -2734,257 +2720,20 @@
         }
       ]
     },
-    "removed": {
-      "subdomains": [],
-      "services": [
-        {
-          "subdomain": "portal-tims.unimacgraphics.com",
-          "ip": "150.171.109.146",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "portal-tims.unimacgraphics.com",
-          "ip": "150.171.109.146",
-          "port": 443,
-          "protocol": "tcp"
-        }
-      ],
-      "hosts": [
-        {
-          "subdomain": "portal-tims.unimacgraphics.com",
-          "ip": "150.171.109.146"
-        },
-        {
-          "subdomain": "portal-tims.unimacgraphics.com",
-          "ip": "150.171.109.154"
-        },
-        {
-          "subdomain": "portal-tims.unimacgraphics.com",
-          "ip": "2603:1061:14:90::1"
-        },
-        {
-          "subdomain": "portal-tims.unimacgraphics.com",
-          "ip": "2603:1061:14:91::1"
-        }
-      ]
-    },
     "changed": {
       "fingerprint": [],
       "cert": [],
       "reachability": [
         {
           "subdomain": "ftp.unimacgraphics.com",
-          "from": false,
-          "to": true,
+          "from": true,
+          "to": false,
           "is_root": false
         }
       ]
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-03T06:25:06Z_51c644ca",
-      "started_at": "2026-11-03T06:25:06Z",
-      "completed_at": "2026-11-03T06:33:48Z",
-      "subdomain_count": 20,
-      "live_subdomain_count": 20,
-      "host_count": 8,
-      "service_count": 59,
-      "subdomain_names": [
-        "email.unimacgraphics.com",
-        "ftp.unimacgraphics.com",
-        "mail.unimacgraphics.com",
-        "myorders-test.unimacgraphics.com",
-        "myorders.unimacgraphics.com",
-        "myordersauth-test.unimacgraphics.com",
-        "myordersauth.unimacgraphics.com",
-        "novo.unimacgraphics.com",
-        "novo2.unimacgraphics.com",
-        "portal-test.unimacgraphics.com",
-        "portal-tims.unimacgraphics.com",
-        "portal.unimacgraphics.com",
-        "unimacgraphics.com",
-        "uoltest.unimacgraphics.com",
-        "www.firewall.unimacgraphics.com",
-        "www.portal.unimacgraphics.com",
-        "www.unimacgraphics.com",
-        "www.zoetislabs.unimacgraphics.com",
-        "xen.unimacgraphics.com",
-        "zoetislabs.unimacgraphics.com"
-      ],
-      "ports_by_sub": {
-        "unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "email.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "ftp.unimacgraphics.com": {
-          "208.199.0.160": [
-            443
-          ]
-        },
-        "mail.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "myorders-test.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "myorders.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "myordersauth-test.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "myordersauth.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "novo.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "novo2.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "portal-test.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "portal-tims.unimacgraphics.com": {
-          "150.171.109.225": [
-            80,
-            443
-          ]
-        },
-        "portal.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "uoltest.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        },
-        "www.firewall.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "www.portal.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "www.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "www.zoetislabs.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "xen.unimacgraphics.com": {
-          "199.16.172.68": [
-            80,
-            443
-          ],
-          "199.16.173.113": [
-            80,
-            443
-          ]
-        },
-        "zoetislabs.unimacgraphics.com": {
-          "40.71.11.138": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {
-        "Bootstrap": "5.1.3",
-        "Slider Revolution": "6.8.1",
-        "WPMU DEV Smush": "4.3.6",
-        "Yoast SEO": "28.8",
-        "jQuery Migrate": "3.4.1",
-        "jQuery": "1.4.2",
-        "IIS": "10.0",
-        "jQuery UI": "1.12.1"
-      }
-    },
     {
       "scan_id": "scan_2026-11-03T12:21:23Z_0431e9a3",
       "started_at": "2026-11-03T12:21:24Z",
@@ -26608,18 +26357,215 @@
         "IIS": "10.0",
         "jQuery UI": "1.12.1"
       }
+    },
+    {
+      "scan_id": "scan_2026-12-05T20:20:22Z_f66ff7db",
+      "started_at": "2026-12-05T20:20:22Z",
+      "completed_at": "2026-12-05T20:29:25Z",
+      "subdomain_count": 20,
+      "live_subdomain_count": 20,
+      "host_count": 7,
+      "service_count": 58,
+      "subdomain_names": [
+        "email.unimacgraphics.com",
+        "ftp.unimacgraphics.com",
+        "mail.unimacgraphics.com",
+        "myorders-test.unimacgraphics.com",
+        "myorders.unimacgraphics.com",
+        "myordersauth-test.unimacgraphics.com",
+        "myordersauth.unimacgraphics.com",
+        "novo.unimacgraphics.com",
+        "novo2.unimacgraphics.com",
+        "portal-test.unimacgraphics.com",
+        "portal-tims.unimacgraphics.com",
+        "portal.unimacgraphics.com",
+        "unimacgraphics.com",
+        "uoltest.unimacgraphics.com",
+        "www.firewall.unimacgraphics.com",
+        "www.portal.unimacgraphics.com",
+        "www.unimacgraphics.com",
+        "www.zoetislabs.unimacgraphics.com",
+        "xen.unimacgraphics.com",
+        "zoetislabs.unimacgraphics.com"
+      ],
+      "ports_by_sub": {
+        "unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "email.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "ftp.unimacgraphics.com": {},
+        "mail.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "myorders-test.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "myorders.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "myordersauth-test.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "myordersauth.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "novo.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "novo2.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "portal-test.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "portal-tims.unimacgraphics.com": {
+          "150.171.110.145": [
+            80,
+            443
+          ]
+        },
+        "portal.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "uoltest.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        },
+        "www.firewall.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "www.portal.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "www.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "www.zoetislabs.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "xen.unimacgraphics.com": {
+          "199.16.172.68": [
+            80,
+            443
+          ],
+          "199.16.173.113": [
+            80,
+            443
+          ]
+        },
+        "zoetislabs.unimacgraphics.com": {
+          "40.71.11.138": [
+            80,
+            443
+          ]
+        }
+      },
+      "tech_versions": {
+        "Bootstrap": "5.1.3",
+        "Slider Revolution": "6.8.2",
+        "WPMU DEV Smush": "4.3.7",
+        "Yoast SEO": "29.0",
+        "jQuery Migrate": "3.4.1",
+        "IIS": "10.0",
+        "jQuery UI": "1.12.1"
+      }
     }
   ],
   "dns_readings": {
     "email.unimacgraphics.com": {
       "name": "email.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1778,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -26671,12 +26617,12 @@
     "ftp.unimacgraphics.com": {
       "name": "ftp.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 279,
+          "ttl": 598,
           "values": [
             "208.199.0.160"
           ]
@@ -26723,12 +26669,12 @@
     "mail.unimacgraphics.com": {
       "name": "mail.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1778,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -26780,7 +26726,7 @@
     "myorders-test.unimacgraphics.com": {
       "name": "myorders-test.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -26809,7 +26755,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "axsomeumpisitesdev.azurewebsites.net"
           ]
@@ -26859,7 +26805,7 @@
     "myorders.unimacgraphics.com": {
       "name": "myorders.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -26869,7 +26815,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "40.71.11.138"
           ]
@@ -26888,7 +26834,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "axsomeumpisiteslive.azurewebsites.net"
           ]
@@ -26938,7 +26884,7 @@
     "myordersauth-test.unimacgraphics.com": {
       "name": "myordersauth-test.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -26948,7 +26894,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "40.71.11.138"
           ]
@@ -26967,7 +26913,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "axsomeumpisitesauthdev.azurewebsites.net"
           ]
@@ -27017,7 +26963,7 @@
     "myordersauth.unimacgraphics.com": {
       "name": "myordersauth.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -27027,7 +26973,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "40.71.11.138"
           ]
@@ -27046,7 +26992,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "axsomeumpisitesauthlive.azurewebsites.net"
           ]
@@ -27096,12 +27042,12 @@
     "novo.unimacgraphics.com": {
       "name": "novo.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1798,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27153,12 +27099,12 @@
     "novo2.unimacgraphics.com": {
       "name": "novo2.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 279,
+          "ttl": 1798,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27210,7 +27156,7 @@
     "portal-test.unimacgraphics.com": {
       "name": "portal-test.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -27220,7 +27166,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "40.71.11.138"
           ]
@@ -27239,7 +27185,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "umpisites.azurewebsites.net"
           ]
@@ -27289,7 +27235,7 @@
     "portal-tims.unimacgraphics.com": {
       "name": "portal-tims.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -27298,9 +27244,9 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 7,
+          "ttl": 9,
           "values": [
-            "150.171.109.113"
+            "150.171.110.151"
           ]
         },
         "aaaa": {
@@ -27312,13 +27258,13 @@
           "status": "NOERROR",
           "ttl": 9,
           "values": [
-            "2603:1061:14:48::1"
+            "2603:1061:14:195::1"
           ]
         },
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 7,
+          "ttl": 8,
           "values": [
             "portal-tims-hwe9g3dbgbbnakc8.z03.azurefd.net"
           ]
@@ -27359,7 +27305,7 @@
     "portal.unimacgraphics.com": {
       "name": "portal.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -27446,12 +27392,12 @@
       ],
       "ns_counted_basis": "everyday",
       "ns_disagreement": null,
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1799,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27478,7 +27424,7 @@
         "mx": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 3560,
+          "ttl": 1773,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -27487,7 +27433,7 @@
         "ns": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 7160,
+          "ttl": 161,
           "values": [
             "ns-1356.awsdns-41.org",
             "ns-1743.awsdns-25.co.uk",
@@ -27498,7 +27444,7 @@
         "txt": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 3560,
+          "ttl": 1774,
           "values": [
             "0ed1fe018aac4d05e88dc74bd3846c05d7d9dc66d1",
             "2o6gse9gno2mv04ik7f14kssfq",
@@ -27524,7 +27470,7 @@
     "uoltest.unimacgraphics.com": {
       "name": "uoltest.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -27534,7 +27480,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "40.71.11.138"
           ]
@@ -27553,7 +27499,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 9,
+          "ttl": 8,
           "values": [
             "uoltest.azurewebsites.net"
           ]
@@ -27603,12 +27549,12 @@
     "www.firewall.unimacgraphics.com": {
       "name": "www.firewall.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 279,
+          "ttl": 1799,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27660,12 +27606,12 @@
     "www.portal.unimacgraphics.com": {
       "name": "www.portal.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1799,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27717,7 +27663,7 @@
     "www.unimacgraphics.com": {
       "name": "www.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -27725,7 +27671,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1799,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27743,7 +27689,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1799,
           "values": [
             "unimacgraphics.com"
           ]
@@ -27754,7 +27700,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 3560,
+          "ttl": 1773,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -27766,7 +27712,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 7160,
+          "ttl": 161,
           "values": [
             "ns-1356.awsdns-41.org",
             "ns-1743.awsdns-25.co.uk",
@@ -27780,7 +27726,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 3560,
+          "ttl": 1774,
           "values": [
             "0ed1fe018aac4d05e88dc74bd3846c05d7d9dc66d1",
             "2o6gse9gno2mv04ik7f14kssfq",
@@ -27806,12 +27752,12 @@
     "www.zoetislabs.unimacgraphics.com": {
       "name": "www.zoetislabs.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1799,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27863,12 +27809,12 @@
     "xen.unimacgraphics.com": {
       "name": "xen.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 299,
+          "ttl": 1799,
           "values": [
             "199.16.172.68",
             "199.16.173.113"
@@ -27920,7 +27866,7 @@
     "zoetislabs.unimacgraphics.com": {
       "name": "zoetislabs.unimacgraphics.com",
       "name_status": "exists",
-      "read_at": "2026-12-05T07:20:33Z",
+      "read_at": "2026-12-05T20:21:19Z",
       "records": {
         "a": {
           "cname_chain": [
