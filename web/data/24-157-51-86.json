@@ -10,17 +10,13 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-06T07:47:03Z_49e79f48",
-    "started_at": "2026-12-06T07:47:03Z",
-    "completed_at": "2026-12-06T07:51:13Z",
-    "duration_seconds": 250,
+    "id": "scan_2026-12-06T21:00:18Z_7bf6d189",
+    "started_at": "2026-12-06T21:00:18Z",
+    "completed_at": "2026-12-06T21:00:56Z",
+    "duration_seconds": 38,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
-      "httpx",
-      "naabu",
-      "testssl",
-      "wafw00f",
       "whois"
     ]
   },
@@ -29,7 +25,7 @@
     "subdomain_count": 1,
     "live_subdomain_count": 1,
     "host_count": 1,
-    "service_count": 2,
+    "service_count": 0,
     "newest_cert_expiry_days": null,
     "top_hosting_org": "Cablevision Systems Corp.",
     "platforms": []
@@ -40,13 +36,13 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "manual",
-      "first_discovered": "2026-12-06T07:51:13Z",
-      "last_seen": "2026-12-06T07:51:13Z",
+      "first_discovered": "2026-12-06T21:00:56Z",
+      "last_seen": "2026-12-06T21:00:56Z",
       "tags": [],
       "reachability": {
-        "live": true,
-        "http_status": 500,
-        "title": "The URL you requested has been blocked"
+        "live": false,
+        "http_status": null,
+        "title": null
       },
       "probe_status": {},
       "hosts": [
@@ -61,28 +57,7 @@
           "is_private": false
         }
       ],
-      "services": [
-        {
-          "ip": "24.157.51.86",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "24.157.51.86",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "not_after": "2027-02-03 18:09",
-            "self_signed": false
-          }
-        }
-      ],
+      "services": [],
       "dns": {
         "a": [],
         "aaaa": [],
@@ -99,15 +74,15 @@
         "tech": []
       },
       "waf": {
-        "detected": true,
-        "vendor": "FortiWeb",
-        "confidence": "high"
+        "detected": false,
+        "vendor": null,
+        "confidence": "unknown"
       }
     }
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-05T20:57:32Z_f0d4bf2e",
+    "since_scan": "scan_2026-12-06T07:47:03Z_49e79f48",
     "added": {
       "subdomains": [],
       "services": [],
@@ -115,37 +90,36 @@
     },
     "removed": {
       "subdomains": [],
-      "services": [],
+      "services": [
+        {
+          "subdomain": "24.157.51.86",
+          "ip": "24.157.51.86",
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "24.157.51.86",
+          "ip": "24.157.51.86",
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ],
       "hosts": []
     },
     "changed": {
       "fingerprint": [],
       "cert": [],
-      "reachability": []
+      "reachability": [
+        {
+          "subdomain": "24.157.51.86",
+          "from": true,
+          "to": false,
+          "is_root": true
+        }
+      ]
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-03T18:52:17Z_0a31654b",
-      "started_at": "2026-11-03T18:52:17Z",
-      "completed_at": "2026-11-03T18:54:04Z",
-      "subdomain_count": 1,
-      "live_subdomain_count": 1,
-      "host_count": 1,
-      "service_count": 2,
-      "subdomain_names": [
-        "24.157.51.86"
-      ],
-      "ports_by_sub": {
-        "24.157.51.86": {
-          "24.157.51.86": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {}
-    },
     {
       "scan_id": "scan_2026-11-04T01:03:00Z_e8181a4a",
       "started_at": "2026-11-04T01:03:00Z",
@@ -2642,6 +2616,22 @@
             443
           ]
         }
+      },
+      "tech_versions": {}
+    },
+    {
+      "scan_id": "scan_2026-12-06T21:00:18Z_7bf6d189",
+      "started_at": "2026-12-06T21:00:18Z",
+      "completed_at": "2026-12-06T21:00:56Z",
+      "subdomain_count": 1,
+      "live_subdomain_count": 1,
+      "host_count": 1,
+      "service_count": 0,
+      "subdomain_names": [
+        "24.157.51.86"
+      ],
+      "ports_by_sub": {
+        "24.157.51.86": {}
       },
       "tech_versions": {}
     }
