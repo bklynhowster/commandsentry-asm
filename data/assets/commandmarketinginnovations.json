@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-15T10:18:22Z_6365a796",
-    "started_at": "2026-12-15T10:18:22Z",
-    "completed_at": "2026-12-15T10:21:22Z",
-    "duration_seconds": 180,
+    "id": "scan_2026-12-16T06:11:22Z_6de4c370",
+    "started_at": "2026-12-16T06:11:22Z",
+    "completed_at": "2026-12-16T06:14:12Z",
+    "duration_seconds": 170,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -32,7 +32,7 @@
     "live_subdomain_count": 2,
     "host_count": 2,
     "service_count": 8,
-    "newest_cert_expiry_days": 58,
+    "newest_cert_expiry_days": 57,
     "top_hosting_org": "Automattic, Inc",
     "platforms": [
       "WordPress on wp.cloud (Pressable)"
@@ -44,8 +44,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "dnsx",
-      "first_discovered": "2026-12-15T10:21:23Z",
-      "last_seen": "2026-12-15T10:21:23Z",
+      "first_discovered": "2026-12-16T06:14:12Z",
+      "last_seen": "2026-12-16T06:14:12Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -126,8 +126,8 @@
       ],
       "dns": {
         "a": [
-          "199.16.172.41",
-          "199.16.173.231"
+          "199.16.173.231",
+          "199.16.172.41"
         ],
         "aaaa": [],
         "cname": null,
@@ -137,8 +137,8 @@
           "ns18.domaincontrol.com"
         ],
         "txt": [
-          "",
-          "ca3-109f68bf8eb24748b4c4aaa123b93e17"
+          "ca3-109f68bf8eb24748b4c4aaa123b93e17",
+          ""
         ],
         "spf": null,
         "dnssec": false
@@ -250,8 +250,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-15T10:21:23Z",
-      "last_seen": "2026-12-15T10:21:23Z",
+      "first_discovered": "2026-12-16T06:14:12Z",
+      "last_seen": "2026-12-16T06:14:12Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -354,7 +354,7 @@
             "not_before": "2026-11-13T16:22:30Z",
             "not_after": "2027-02-11T16:22:29Z",
             "self_signed": false,
-            "days_to_expiry": 58
+            "days_to_expiry": 57
           }
         },
         {
@@ -422,7 +422,7 @@
             "not_before": "2026-11-13T16:22:30Z",
             "not_after": "2027-02-11T16:22:29Z",
             "self_signed": false,
-            "days_to_expiry": 58
+            "days_to_expiry": 57
           }
         }
       ],
@@ -439,8 +439,8 @@
           "ns18.domaincontrol.com"
         ],
         "txt": [
-          "",
-          "ca3-109f68bf8eb24748b4c4aaa123b93e17"
+          "ca3-109f68bf8eb24748b4c4aaa123b93e17",
+          ""
         ],
         "spf": null,
         "dnssec": false
@@ -550,7 +550,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-14T08:01:18Z_1dcd4d2e",
+    "since_scan": "scan_2026-12-15T10:18:22Z_6365a796",
     "added": {
       "subdomains": [],
       "services": [],
@@ -562,69 +562,12 @@
       "hosts": []
     },
     "changed": {
-      "fingerprint": [
-        {
-          "subdomain": "commandmarketinginnovations.com",
-          "name": "Yoast SEO",
-          "from": "29.0",
-          "to": "29.1"
-        },
-        {
-          "subdomain": "www.commandmarketinginnovations.com",
-          "name": "Yoast SEO",
-          "from": "29.0",
-          "to": "29.1"
-        }
-      ],
+      "fingerprint": [],
       "cert": [],
       "reachability": []
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-06T18:38:14Z_5ce117ec",
-      "started_at": "2026-11-06T18:38:14Z",
-      "completed_at": "2026-11-06T18:41:06Z",
-      "subdomain_count": 2,
-      "live_subdomain_count": 2,
-      "host_count": 2,
-      "service_count": 8,
-      "subdomain_names": [
-        "commandmarketinginnovations.com",
-        "www.commandmarketinginnovations.com"
-      ],
-      "ports_by_sub": {
-        "commandmarketinginnovations.com": {
-          "199.16.172.41": [
-            80,
-            443
-          ],
-          "199.16.173.231": [
-            80,
-            443
-          ]
-        },
-        "www.commandmarketinginnovations.com": {
-          "199.16.172.41": [
-            80,
-            443
-          ],
-          "199.16.173.231": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {
-        "Bootstrap": "5.1.0",
-        "Mailcheck": "1.1.2",
-        "Slider Revolution": "6.8.1",
-        "WPMU DEV Smush": "4.3.6",
-        "Yoast SEO": "28.8",
-        "jQuery Migrate": "3.4.1",
-        "punycode": "1.0.0"
-      }
-    },
     {
       "scan_id": "scan_2026-11-06T20:58:51Z_354e0b95",
       "started_at": "2026-11-06T20:58:51Z",
@@ -5860,6 +5803,50 @@
         "jQuery Migrate": "3.6.0",
         "punycode": "1.0.0"
       }
+    },
+    {
+      "scan_id": "scan_2026-12-16T06:11:22Z_6de4c370",
+      "started_at": "2026-12-16T06:11:22Z",
+      "completed_at": "2026-12-16T06:14:12Z",
+      "subdomain_count": 2,
+      "live_subdomain_count": 2,
+      "host_count": 2,
+      "service_count": 8,
+      "subdomain_names": [
+        "commandmarketinginnovations.com",
+        "www.commandmarketinginnovations.com"
+      ],
+      "ports_by_sub": {
+        "commandmarketinginnovations.com": {
+          "199.16.172.41": [
+            80,
+            443
+          ],
+          "199.16.173.231": [
+            80,
+            443
+          ]
+        },
+        "www.commandmarketinginnovations.com": {
+          "199.16.172.41": [
+            80,
+            443
+          ],
+          "199.16.173.231": [
+            80,
+            443
+          ]
+        }
+      },
+      "tech_versions": {
+        "Bootstrap": "5.1.0",
+        "Mailcheck": "1.1.2",
+        "Slider Revolution": "6.8.2",
+        "WPMU DEV Smush": "4.4.1",
+        "Yoast SEO": "29.1",
+        "jQuery Migrate": "3.6.0",
+        "punycode": "1.0.0"
+      }
     }
   ],
   "dns_readings": {
@@ -5872,12 +5859,12 @@
       ],
       "ns_counted_basis": "everyday",
       "ns_disagreement": null,
-      "read_at": "2026-12-15T10:18:59Z",
+      "read_at": "2026-12-16T06:11:57Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 594,
+          "ttl": 596,
           "values": [
             "199.16.172.41",
             "199.16.173.231"
@@ -5910,7 +5897,7 @@
         "ns": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1408,
+          "ttl": 662,
           "values": [
             "ns17.domaincontrol.com",
             "ns18.domaincontrol.com"
@@ -5919,7 +5906,7 @@
         "txt": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1794,
+          "ttl": 1795,
           "values": [
             "",
             "ca3-109f68bf8eb24748b4c4aaa123b93e17"
@@ -5941,7 +5928,7 @@
     "www.commandmarketinginnovations.com": {
       "name": "www.commandmarketinginnovations.com",
       "name_status": "exists",
-      "read_at": "2026-12-15T10:18:59Z",
+      "read_at": "2026-12-16T06:11:57Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -5949,7 +5936,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 594,
+          "ttl": 596,
           "values": [
             "199.16.172.41",
             "199.16.173.231"
@@ -5967,7 +5954,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 594,
+          "ttl": 596,
           "values": [
             "commandmarketinginnovations.com"
           ]
@@ -5987,7 +5974,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1408,
+          "ttl": 662,
           "values": [
             "ns17.domaincontrol.com",
             "ns18.domaincontrol.com"
@@ -5999,7 +5986,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1794,
+          "ttl": 1795,
           "values": [
             "",
             "ca3-109f68bf8eb24748b4c4aaa123b93e17"
