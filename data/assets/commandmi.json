@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-21T15:13:41Z_be6a7f80",
-    "started_at": "2026-12-21T15:13:41Z",
-    "completed_at": "2026-12-21T15:18:43Z",
-    "duration_seconds": 302,
+    "id": "scan_2026-12-22T00:44:29Z_4bbfb779",
+    "started_at": "2026-12-22T00:44:29Z",
+    "completed_at": "2026-12-22T00:49:29Z",
+    "duration_seconds": 300,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -43,8 +43,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "dnsx",
-      "first_discovered": "2026-12-21T15:18:43Z",
-      "last_seen": "2026-12-21T15:18:43Z",
+      "first_discovered": "2026-12-22T00:49:29Z",
+      "last_seen": "2026-12-22T00:49:29Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -112,11 +112,11 @@
           "ns70.domaincontrol.com"
         ],
         "txt": [
-          "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
-          "MS=ms11147654",
           "google-site-verification=ZiVaKRBG6JgkKzhGYUF7YWRlYDlBj62kwdnzhnb7g0E",
           "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
-          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c"
+          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
+          "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
+          "MS=ms11147654"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
         "dnssec": false
@@ -228,8 +228,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-21T15:18:43Z",
-      "last_seen": "2026-12-21T15:18:43Z",
+      "first_discovered": "2026-12-22T00:49:29Z",
+      "last_seen": "2026-12-22T00:49:29Z",
       "tags": [],
       "reachability": {
         "live": false,
@@ -285,8 +285,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-21T15:18:43Z",
-      "last_seen": "2026-12-21T15:18:43Z",
+      "first_discovered": "2026-12-22T00:49:29Z",
+      "last_seen": "2026-12-22T00:49:29Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -408,8 +408,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-21T15:18:43Z",
-      "last_seen": "2026-12-21T15:18:43Z",
+      "first_discovered": "2026-12-22T00:49:29Z",
+      "last_seen": "2026-12-22T00:49:29Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -466,8 +466,8 @@
       ],
       "dns": {
         "a": [
-          "15.197.142.173",
-          "3.33.152.147"
+          "3.33.152.147",
+          "15.197.142.173"
         ],
         "aaaa": [],
         "cname": "commandmi.com",
@@ -477,10 +477,10 @@
           "ns70.domaincontrol.com"
         ],
         "txt": [
-          "MS=ms11147654",
-          "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
-          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
           "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
+          "Sendinblue-code:d6ec6d432f5c3f2c2d3963e1b0efeb4c",
+          "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
+          "MS=ms11147654",
           "google-site-verification=ZiVaKRBG6JgkKzhGYUF7YWRlYDlBj62kwdnzhnb7g0E"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com include:spf.sendinblue.com mx -all",
@@ -591,7 +591,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-21T05:27:58Z_c823397f",
+    "since_scan": "scan_2026-12-21T15:13:41Z_be6a7f80",
     "added": {
       "subdomains": [],
       "services": [],
@@ -599,95 +599,16 @@
     },
     "removed": {
       "subdomains": [],
-      "services": [
-        {
-          "subdomain": "ftp.commandmi.com",
-          "ip": "208.199.0.161",
-          "port": 22,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "ftp.commandmi.com",
-          "ip": "208.199.0.161",
-          "port": 443,
-          "protocol": "tcp"
-        }
-      ],
+      "services": [],
       "hosts": []
     },
     "changed": {
       "fingerprint": [],
       "cert": [],
-      "reachability": [
-        {
-          "subdomain": "ftp.commandmi.com",
-          "from": true,
-          "to": false,
-          "is_root": false
-        }
-      ]
+      "reachability": []
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-11T00:53:22Z_75760b32",
-      "started_at": "2026-11-11T00:53:22Z",
-      "completed_at": "2026-11-11T00:57:58Z",
-      "subdomain_count": 4,
-      "live_subdomain_count": 4,
-      "host_count": 5,
-      "service_count": 10,
-      "subdomain_names": [
-        "commandmi.com",
-        "ftp.commandmi.com",
-        "pay.commandmi.com",
-        "www.commandmi.com"
-      ],
-      "ports_by_sub": {
-        "commandmi.com": {
-          "15.197.142.173": [
-            80
-          ],
-          "3.33.152.147": [
-            80
-          ]
-        },
-        "ftp.commandmi.com": {
-          "208.199.0.161": [
-            22,
-            443
-          ]
-        },
-        "pay.commandmi.com": {
-          "100.49.0.246": [
-            80,
-            443
-          ],
-          "100.49.110.141": [
-            80,
-            443
-          ]
-        },
-        "www.commandmi.com": {
-          "15.197.142.173": [
-            80
-          ],
-          "3.33.152.147": [
-            80
-          ]
-        }
-      },
-      "tech_versions": {
-        "Bootstrap": "5.1.0",
-        "Mailcheck": "1.1.2",
-        "Slider Revolution": "6.8.1",
-        "WPMU DEV Smush": "4.3.6",
-        "Yoast SEO": "28.8",
-        "jQuery Migrate": "3.4.1",
-        "punycode": "1.0.0",
-        "jQuery": "1.4.2"
-      }
-    },
     {
       "scan_id": "scan_2026-11-11T06:44:16Z_ab35bafa",
       "started_at": "2026-11-11T06:44:16Z",
@@ -7202,6 +7123,59 @@
         "jQuery Migrate": "3.6.0",
         "punycode": "1.0.0"
       }
+    },
+    {
+      "scan_id": "scan_2026-12-22T00:44:29Z_4bbfb779",
+      "started_at": "2026-12-22T00:44:29Z",
+      "completed_at": "2026-12-22T00:49:29Z",
+      "subdomain_count": 4,
+      "live_subdomain_count": 4,
+      "host_count": 5,
+      "service_count": 8,
+      "subdomain_names": [
+        "commandmi.com",
+        "ftp.commandmi.com",
+        "pay.commandmi.com",
+        "www.commandmi.com"
+      ],
+      "ports_by_sub": {
+        "commandmi.com": {
+          "15.197.142.173": [
+            80
+          ],
+          "3.33.152.147": [
+            80
+          ]
+        },
+        "ftp.commandmi.com": {},
+        "pay.commandmi.com": {
+          "100.49.0.246": [
+            80,
+            443
+          ],
+          "100.49.110.141": [
+            80,
+            443
+          ]
+        },
+        "www.commandmi.com": {
+          "15.197.142.173": [
+            80
+          ],
+          "3.33.152.147": [
+            80
+          ]
+        }
+      },
+      "tech_versions": {
+        "Bootstrap": "5.1.0",
+        "Mailcheck": "1.1.2",
+        "Slider Revolution": "6.8.2",
+        "WPMU DEV Smush": "4.4.1",
+        "Yoast SEO": "29.1",
+        "jQuery Migrate": "3.6.0",
+        "punycode": "1.0.0"
+      }
     }
   ],
   "dns_readings": {
@@ -7214,12 +7188,12 @@
       ],
       "ns_counted_basis": "everyday",
       "ns_disagreement": null,
-      "read_at": "2026-12-21T15:14:46Z",
+      "read_at": "2026-12-22T00:45:33Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 565,
+          "ttl": 566,
           "values": [
             "15.197.142.173",
             "3.33.152.147"
@@ -7240,7 +7214,7 @@
         "dmarc": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1765,
+          "ttl": 1766,
           "values": [
             "v=DMARC1; p=none; pct=100; rua=mailto:dkimreport@commandcompanies.com; ruf=mailto:dkimalert@commandcompanies.com"
           ]
@@ -7248,7 +7222,7 @@
         "mx": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1765,
+          "ttl": 1766,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -7257,7 +7231,7 @@
         "ns": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1102,
+          "ttl": 99,
           "values": [
             "ns69.domaincontrol.com",
             "ns70.domaincontrol.com"
@@ -7266,7 +7240,7 @@
         "txt": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1764,
+          "ttl": 1766,
           "values": [
             "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
             "MS=ms11147654",
@@ -7291,12 +7265,12 @@
     "ftp.commandmi.com": {
       "name": "ftp.commandmi.com",
       "name_status": "exists",
-      "read_at": "2026-12-21T15:14:46Z",
+      "read_at": "2026-12-22T00:45:33Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1766,
+          "ttl": 1767,
           "values": [
             "208.199.0.161"
           ]
@@ -7343,7 +7317,7 @@
     "pay.commandmi.com": {
       "name": "pay.commandmi.com",
       "name_status": "exists",
-      "read_at": "2026-12-21T15:14:46Z",
+      "read_at": "2026-12-22T00:45:33Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -7427,7 +7401,7 @@
     "www.commandmi.com": {
       "name": "www.commandmi.com",
       "name_status": "exists",
-      "read_at": "2026-12-21T15:14:46Z",
+      "read_at": "2026-12-22T00:45:33Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -7435,7 +7409,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 565,
+          "ttl": 566,
           "values": [
             "15.197.142.173",
             "3.33.152.147"
@@ -7453,7 +7427,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 565,
+          "ttl": 566,
           "values": [
             "commandmi.com"
           ]
@@ -7464,7 +7438,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1765,
+          "ttl": 1766,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -7476,7 +7450,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1102,
+          "ttl": 99,
           "values": [
             "ns69.domaincontrol.com",
             "ns70.domaincontrol.com"
@@ -7488,7 +7462,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1764,
+          "ttl": 1766,
           "values": [
             "0ed1fe018a50b72b3110fb42efbcc74bb6c29aa4ca",
             "MS=ms11147654",
