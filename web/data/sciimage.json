@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-30T06:26:23Z_7c623c97",
-    "started_at": "2026-12-30T06:26:23Z",
-    "completed_at": "2026-12-30T06:31:13Z",
-    "duration_seconds": 290,
+    "id": "scan_2026-12-30T14:28:10Z_4814d8a3",
+    "started_at": "2026-12-30T14:28:10Z",
+    "completed_at": "2026-12-30T14:32:23Z",
+    "duration_seconds": 253,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -41,8 +41,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T06:31:13Z",
-      "last_seen": "2026-12-30T06:31:13Z",
+      "first_discovered": "2026-12-30T14:32:23Z",
+      "last_seen": "2026-12-30T14:32:23Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -141,8 +141,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T06:31:13Z",
-      "last_seen": "2026-12-30T06:31:13Z",
+      "first_discovered": "2026-12-30T14:32:23Z",
+      "last_seen": "2026-12-30T14:32:23Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -278,8 +278,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T06:31:13Z",
-      "last_seen": "2026-12-30T06:31:13Z",
+      "first_discovered": "2026-12-30T14:32:23Z",
+      "last_seen": "2026-12-30T14:32:23Z",
       "tags": [],
       "reachability": {
         "live": false,
@@ -335,8 +335,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T06:31:13Z",
-      "last_seen": "2026-12-30T06:31:13Z",
+      "first_discovered": "2026-12-30T14:32:23Z",
+      "last_seen": "2026-12-30T14:32:23Z",
       "tags": [],
       "reachability": {
         "live": false,
@@ -390,8 +390,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T06:31:13Z",
-      "last_seen": "2026-12-30T06:31:13Z",
+      "first_discovered": "2026-12-30T14:32:23Z",
+      "last_seen": "2026-12-30T14:32:23Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -474,8 +474,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T06:31:13Z",
-      "last_seen": "2026-12-30T06:31:13Z",
+      "first_discovered": "2026-12-30T14:32:23Z",
+      "last_seen": "2026-12-30T14:32:23Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -556,7 +556,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-29T23:55:33Z_59aa650c",
+    "since_scan": "scan_2026-12-30T06:26:23Z_7c623c97",
     "added": {
       "subdomains": [],
       "services": [],
@@ -574,49 +574,6 @@
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-17T00:59:09Z_dc1961ae",
-      "started_at": "2026-11-17T00:59:09Z",
-      "completed_at": "2026-11-17T01:01:57Z",
-      "subdomain_count": 5,
-      "live_subdomain_count": 5,
-      "host_count": 5,
-      "service_count": 7,
-      "subdomain_names": [
-        "ftp.sciimage.com",
-        "insite.sciimage.com",
-        "ns01.sciimage.com",
-        "vpn.sciimage.com",
-        "vpn2.sciimage.com"
-      ],
-      "ports_by_sub": {
-        "ftp.sciimage.com": {
-          "24.157.51.76": [
-            22,
-            80,
-            443
-          ]
-        },
-        "insite.sciimage.com": {
-          "24.157.51.70": [
-            80,
-            443
-          ]
-        },
-        "ns01.sciimage.com": {},
-        "vpn.sciimage.com": {
-          "24.157.51.66": [
-            443
-          ]
-        },
-        "vpn2.sciimage.com": {
-          "52.119.65.2": [
-            443
-          ]
-        }
-      },
-      "tech_versions": {}
-    },
     {
       "scan_id": "scan_2026-11-17T06:46:27Z_37541ad1",
       "started_at": "2026-11-17T06:46:27Z",
@@ -5947,13 +5904,58 @@
         }
       },
       "tech_versions": {}
+    },
+    {
+      "scan_id": "scan_2026-12-30T14:28:10Z_4814d8a3",
+      "started_at": "2026-12-30T14:28:10Z",
+      "completed_at": "2026-12-30T14:32:23Z",
+      "subdomain_count": 6,
+      "live_subdomain_count": 6,
+      "host_count": 6,
+      "service_count": 7,
+      "subdomain_names": [
+        "ftp.sciimage.com",
+        "insite.sciimage.com",
+        "ns01.sciimage.com",
+        "ns02.sciimage.com",
+        "vpn.sciimage.com",
+        "vpn2.sciimage.com"
+      ],
+      "ports_by_sub": {
+        "ftp.sciimage.com": {
+          "24.157.51.76": [
+            22,
+            80,
+            443
+          ]
+        },
+        "insite.sciimage.com": {
+          "24.157.51.70": [
+            80,
+            443
+          ]
+        },
+        "ns01.sciimage.com": {},
+        "ns02.sciimage.com": {},
+        "vpn.sciimage.com": {
+          "24.157.51.66": [
+            443
+          ]
+        },
+        "vpn2.sciimage.com": {
+          "52.119.65.2": [
+            443
+          ]
+        }
+      },
+      "tech_versions": {}
     }
   ],
   "dns_readings": {
     "ftp.sciimage.com": {
       "name": "ftp.sciimage.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
@@ -6005,7 +6007,7 @@
     "insite.sciimage.com": {
       "name": "insite.sciimage.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
@@ -6057,12 +6059,12 @@
     "ns01.sciimage.com": {
       "name": "ns01.sciimage.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1746,
+          "ttl": 1779,
           "values": [
             "13.248.212.206"
           ]
@@ -6109,12 +6111,12 @@
     "ns02.sciimage.com": {
       "name": "ns02.sciimage.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1746,
+          "ttl": 1779,
           "values": [
             "76.223.76.45"
           ]
@@ -6162,7 +6164,7 @@
       "name": "sciimage.com",
       "name_status": "exists",
       "ns_check": {
-        "asked_at": "2026-12-30T06:28:18Z",
+        "asked_at": "2026-12-30T14:29:35Z",
         "counted_before": [
           "ns01.sciimage.com"
         ],
@@ -6200,7 +6202,7 @@
       ],
       "ns_counted_basis": "agreed",
       "ns_disagreement": null,
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
@@ -6238,7 +6240,7 @@
         "ns": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1746,
+          "ttl": 1074,
           "values": [
             "ns01.sciimage.com",
             "ns02.sciimage.com"
@@ -6260,7 +6262,7 @@
     "vpn.sciimage.com": {
       "name": "vpn.sciimage.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
@@ -6312,7 +6314,7 @@
     "vpn2.sciimage.com": {
       "name": "vpn2.sciimage.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T06:28:18Z",
+      "read_at": "2026-12-30T14:29:35Z",
       "records": {
         "a": {
           "health": "ok",
