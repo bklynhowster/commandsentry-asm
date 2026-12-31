@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2026-12-30T23:28:30Z_5f96600d",
-    "started_at": "2026-12-30T23:28:30Z",
-    "completed_at": "2026-12-30T23:34:43Z",
-    "duration_seconds": 373,
+    "id": "scan_2026-12-31T05:54:51Z_0755e3ef",
+    "started_at": "2026-12-31T05:54:51Z",
+    "completed_at": "2026-12-31T05:59:57Z",
+    "duration_seconds": 306,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -30,8 +30,8 @@
   "summary": {
     "subdomain_count": 3,
     "live_subdomain_count": 3,
-    "host_count": 27,
-    "service_count": 24,
+    "host_count": 18,
+    "service_count": 16,
     "newest_cert_expiry_days": 52,
     "top_hosting_org": "Microsoft Corporation",
     "platforms": [
@@ -44,8 +44,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "dnsx",
-      "first_discovered": "2026-12-30T23:34:43Z",
-      "last_seen": "2026-12-30T23:34:43Z",
+      "first_discovered": "2026-12-31T05:59:57Z",
+      "last_seen": "2026-12-31T05:59:57Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -137,11 +137,11 @@
           "ns74.domaincontrol.com"
         ],
         "txt": [
+          "MS=ms93622757",
           "658718cdbbb012d48eae1826676309fccc279216cfaf52f8aaebff06398d1d14",
-          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
           "apple-domain-verification=cWkfjNKuM61a3EZ6",
-          "0ed1fe018a0b51be5c4cd34ee5b2364c6b3de8d430",
-          "MS=ms93622757"
+          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
+          "0ed1fe018a0b51be5c4cd34ee5b2364c6b3de8d430"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
         "dnssec": false
@@ -263,8 +263,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T23:34:43Z",
-      "last_seen": "2026-12-30T23:34:43Z",
+      "first_discovered": "2026-12-31T05:59:57Z",
+      "last_seen": "2026-12-31T05:59:57Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -281,47 +281,7 @@
       },
       "hosts": [
         {
-          "ip": "2603:1036:308:200e::2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1036:308:200f::2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1036:308:2819::2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1036:308:281a::2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1036:308:281c::2",
+          "ip": "2603:1036:308:281b::2",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -341,27 +301,7 @@
           "is_private": false
         },
         {
-          "ip": "2603:1036:308:2820::2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1036:308:2826::2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "2603:1036:308:2827::2",
+          "ip": "2603:1036:308:2828::2",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -381,7 +321,27 @@
           "is_private": false
         },
         {
-          "ip": "2603:1036:308:282c::2",
+          "ip": "2603:1036:308:282d::2",
+          "asn": "AS8075",
+          "asn_org": "Microsoft Corporation",
+          "country": "US",
+          "region": "Washington",
+          "city": "Moses Lake",
+          "reverse_dns": null,
+          "is_private": false
+        },
+        {
+          "ip": "2603:1036:308:282f::2",
+          "asn": "AS8075",
+          "asn_org": "Microsoft Corporation",
+          "country": "US",
+          "region": "Washington",
+          "city": "Moses Lake",
+          "reverse_dns": null,
+          "is_private": false
+        },
+        {
+          "ip": "2603:1036:308:2835::2",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -401,7 +361,7 @@
           "is_private": false
         },
         {
-          "ip": "52.96.119.98",
+          "ip": "52.96.113.130",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -411,7 +371,37 @@
           "is_private": false
         },
         {
-          "ip": "52.96.121.18",
+          "ip": "52.96.113.194",
+          "asn": "AS8075",
+          "asn_org": "Microsoft Corporation",
+          "country": "US",
+          "region": "Washington",
+          "city": "Moses Lake",
+          "reverse_dns": null,
+          "is_private": false
+        },
+        {
+          "ip": "52.96.113.210",
+          "asn": "AS8075",
+          "asn_org": "Microsoft Corporation",
+          "country": "US",
+          "region": "Washington",
+          "city": "Moses Lake",
+          "reverse_dns": null,
+          "is_private": false
+        },
+        {
+          "ip": "52.96.113.242",
+          "asn": "AS8075",
+          "asn_org": "Microsoft Corporation",
+          "country": "US",
+          "region": "Washington",
+          "city": "Moses Lake",
+          "reverse_dns": null,
+          "is_private": false
+        },
+        {
+          "ip": "52.96.121.34",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -431,27 +421,7 @@
           "is_private": false
         },
         {
-          "ip": "52.96.164.114",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.164.226",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.164.242",
+          "ip": "52.96.164.82",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -462,66 +432,6 @@
         },
         {
           "ip": "52.96.165.2",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.166.34",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.166.50",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.184.146",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.223.50",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.91.34",
-          "asn": "AS8075",
-          "asn_org": "Microsoft Corporation",
-          "country": "US",
-          "region": "Washington",
-          "city": "Moses Lake",
-          "reverse_dns": null,
-          "is_private": false
-        },
-        {
-          "ip": "52.96.91.50",
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation",
           "country": "US",
@@ -533,7 +443,7 @@
       ],
       "services": [
         {
-          "ip": "52.96.164.114",
+          "ip": "52.96.113.130",
           "port": 80,
           "protocol": "tcp",
           "service": "http",
@@ -541,7 +451,7 @@
           "tls": false
         },
         {
-          "ip": "52.96.164.114",
+          "ip": "52.96.113.130",
           "port": 443,
           "protocol": "tcp",
           "service": "https",
@@ -575,11 +485,11 @@
             "not_before": "2026-12-16T00:00:00Z",
             "not_after": "2027-07-02T23:59:59Z",
             "self_signed": false,
-            "days_to_expiry": 184
+            "days_to_expiry": 183
           }
         },
         {
-          "ip": "52.96.164.226",
+          "ip": "52.96.113.194",
           "port": 80,
           "protocol": "tcp",
           "service": "http",
@@ -587,7 +497,7 @@
           "tls": false
         },
         {
-          "ip": "52.96.164.226",
+          "ip": "52.96.113.194",
           "port": 443,
           "protocol": "tcp",
           "service": "https",
@@ -621,11 +531,11 @@
             "not_before": "2026-12-16T00:00:00Z",
             "not_after": "2027-07-02T23:59:59Z",
             "self_signed": false,
-            "days_to_expiry": 184
+            "days_to_expiry": 183
           }
         },
         {
-          "ip": "52.96.164.242",
+          "ip": "52.96.113.210",
           "port": 80,
           "protocol": "tcp",
           "service": "http",
@@ -633,7 +543,7 @@
           "tls": false
         },
         {
-          "ip": "52.96.164.242",
+          "ip": "52.96.113.210",
           "port": 443,
           "protocol": "tcp",
           "service": "https",
@@ -667,11 +577,11 @@
             "not_before": "2026-12-16T00:00:00Z",
             "not_after": "2027-07-02T23:59:59Z",
             "self_signed": false,
-            "days_to_expiry": 184
+            "days_to_expiry": 183
           }
         },
         {
-          "ip": "52.96.165.2",
+          "ip": "52.96.113.242",
           "port": 80,
           "protocol": "tcp",
           "service": "http",
@@ -679,7 +589,7 @@
           "tls": false
         },
         {
-          "ip": "52.96.165.2",
+          "ip": "52.96.113.242",
           "port": 443,
           "protocol": "tcp",
           "service": "https",
@@ -713,210 +623,22 @@
             "not_before": "2026-12-16T00:00:00Z",
             "not_after": "2027-07-02T23:59:59Z",
             "self_signed": false,
-            "days_to_expiry": 184
-          }
-        },
-        {
-          "ip": "52.96.166.34",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "52.96.166.34",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=outlook.com, O=Microsoft Corporation, L=Redmond, ST=Washington, C=US",
-            "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1, O=DigiCert Inc, C=US",
-            "san": [
-              "outlook.com",
-              "*.hotmail.com",
-              "*.internal.outlook.com",
-              "*.live.com",
-              "*.office.com",
-              "*.office365.com",
-              "*.outlook.com",
-              "*.outlook.office365.com",
-              "attachment.outlook.live.net",
-              "attachment.outlook.office.net",
-              "attachment.outlook.officeppe.net",
-              "attachments.office.net",
-              "attachments-sdf.office.net",
-              "ccs.login.microsoftonline.com",
-              "hotmail.com",
-              "mail.services.live.com",
-              "office365.com",
-              "outlook.office.com",
-              "substrate.office.com",
-              "substrate-sdf.office.com"
-            ],
-            "not_before": "2026-12-16T00:00:00Z",
-            "not_after": "2027-07-02T23:59:59Z",
-            "self_signed": false,
-            "days_to_expiry": 184
-          }
-        },
-        {
-          "ip": "52.96.184.146",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "52.96.184.146",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=outlook.com, O=Microsoft Corporation, L=Redmond, ST=Washington, C=US",
-            "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1, O=DigiCert Inc, C=US",
-            "san": [
-              "outlook.com",
-              "*.hotmail.com",
-              "*.internal.outlook.com",
-              "*.live.com",
-              "*.office.com",
-              "*.office365.com",
-              "*.outlook.com",
-              "*.outlook.office365.com",
-              "attachment.outlook.live.net",
-              "attachment.outlook.office.net",
-              "attachment.outlook.officeppe.net",
-              "attachments.office.net",
-              "attachments-sdf.office.net",
-              "ccs.login.microsoftonline.com",
-              "hotmail.com",
-              "mail.services.live.com",
-              "office365.com",
-              "outlook.office.com",
-              "substrate.office.com",
-              "substrate-sdf.office.com"
-            ],
-            "not_before": "2026-12-16T00:00:00Z",
-            "not_after": "2027-07-02T23:59:59Z",
-            "self_signed": false,
-            "days_to_expiry": 184
-          }
-        },
-        {
-          "ip": "52.96.223.50",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "52.96.223.50",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=outlook.com, O=Microsoft Corporation, L=Redmond, ST=Washington, C=US",
-            "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1, O=DigiCert Inc, C=US",
-            "san": [
-              "outlook.com",
-              "*.hotmail.com",
-              "*.internal.outlook.com",
-              "*.live.com",
-              "*.office.com",
-              "*.office365.com",
-              "*.outlook.com",
-              "*.outlook.office365.com",
-              "attachment.outlook.live.net",
-              "attachment.outlook.office.net",
-              "attachment.outlook.officeppe.net",
-              "attachments.office.net",
-              "attachments-sdf.office.net",
-              "ccs.login.microsoftonline.com",
-              "hotmail.com",
-              "mail.services.live.com",
-              "office365.com",
-              "outlook.office.com",
-              "substrate.office.com",
-              "substrate-sdf.office.com"
-            ],
-            "not_before": "2026-12-16T00:00:00Z",
-            "not_after": "2027-07-02T23:59:59Z",
-            "self_signed": false,
-            "days_to_expiry": 184
-          }
-        },
-        {
-          "ip": "52.96.91.50",
-          "port": 80,
-          "protocol": "tcp",
-          "service": "http",
-          "banner": null,
-          "tls": false
-        },
-        {
-          "ip": "52.96.91.50",
-          "port": 443,
-          "protocol": "tcp",
-          "service": "https",
-          "banner": null,
-          "tls": true,
-          "cert": {
-            "subject": "CN=outlook.com, O=Microsoft Corporation, L=Redmond, ST=Washington, C=US",
-            "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1, O=DigiCert Inc, C=US",
-            "san": [
-              "outlook.com",
-              "*.hotmail.com",
-              "*.internal.outlook.com",
-              "*.live.com",
-              "*.office.com",
-              "*.office365.com",
-              "*.outlook.com",
-              "*.outlook.office365.com",
-              "attachment.outlook.live.net",
-              "attachment.outlook.office.net",
-              "attachment.outlook.officeppe.net",
-              "attachments.office.net",
-              "attachments-sdf.office.net",
-              "ccs.login.microsoftonline.com",
-              "hotmail.com",
-              "mail.services.live.com",
-              "office365.com",
-              "outlook.office.com",
-              "substrate.office.com",
-              "substrate-sdf.office.com"
-            ],
-            "not_before": "2026-12-16T00:00:00Z",
-            "not_after": "2027-07-02T23:59:59Z",
-            "self_signed": false,
-            "days_to_expiry": 184
+            "days_to_expiry": 183
           }
         }
       ],
       "dns": {
         "a": [
-          "52.96.91.34",
-          "52.96.91.50",
-          "52.96.119.98",
-          "52.96.121.18",
+          "52.96.121.34",
           "52.96.121.50",
-          "52.96.164.226",
-          "52.96.165.2",
-          "52.96.166.50"
+          "52.96.164.82",
+          "52.96.165.2"
         ],
         "aaaa": [
-          "2603:1036:308:2826::2",
-          "2603:1036:308:281a::2",
-          "2603:1036:308:2819::2",
-          "2603:1036:308:2829::2"
+          "2603:1036:308:2835::2",
+          "2603:1036:308:2829::2",
+          "2603:1036:308:283c::2",
+          "2603:1036:308:282f::2"
         ],
         "cname": "outlook.office365.com",
         "mx": [],
@@ -957,8 +679,8 @@
       "alive": true,
       "is_root": false,
       "discovered_via": "subfinder",
-      "first_discovered": "2026-12-30T23:34:45Z",
-      "last_seen": "2026-12-30T23:34:45Z",
+      "first_discovered": "2026-12-31T05:59:59Z",
+      "last_seen": "2026-12-31T05:59:59Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -1130,10 +852,10 @@
           "ns74.domaincontrol.com"
         ],
         "txt": [
-          "0ed1fe018a0b51be5c4cd34ee5b2364c6b3de8d430",
-          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
-          "MS=ms93622757",
           "apple-domain-verification=cWkfjNKuM61a3EZ6",
+          "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
+          "0ed1fe018a0b51be5c4cd34ee5b2364c6b3de8d430",
+          "MS=ms93622757",
           "658718cdbbb012d48eae1826676309fccc279216cfaf52f8aaebff06398d1d14"
         ],
         "spf": "v=spf1 exists:%{i}.spf.hc3765-17.iphmx.com -all",
@@ -1254,8 +976,107 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2026-12-30T13:58:24Z_d50eaac9",
+    "since_scan": "scan_2026-12-30T23:28:30Z_5f96600d",
     "added": {
+      "subdomains": [],
+      "services": [
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.130",
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.130",
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.194",
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.194",
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.210",
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.210",
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.242",
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.242",
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ],
+      "hosts": [
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "2603:1036:308:281b::2"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "2603:1036:308:2828::2"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "2603:1036:308:282d::2"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "2603:1036:308:282f::2"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "2603:1036:308:2835::2"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.130"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.194"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.210"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.113.242"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.121.34"
+        },
+        {
+          "subdomain": "email.commandcompanies.com",
+          "ip": "52.96.164.82"
+        }
+      ]
+    },
+    "removed": {
       "subdomains": [],
       "services": [
         {
@@ -1378,10 +1199,6 @@
         },
         {
           "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:308:281d::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
           "ip": "2603:1036:308:2820::2"
         },
         {
@@ -1394,15 +1211,7 @@
         },
         {
           "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:308:2829::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
           "ip": "2603:1036:308:282c::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:308:283c::2"
         },
         {
           "subdomain": "email.commandcompanies.com",
@@ -1411,10 +1220,6 @@
         {
           "subdomain": "email.commandcompanies.com",
           "ip": "52.96.121.18"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.121.50"
         },
         {
           "subdomain": "email.commandcompanies.com",
@@ -1427,10 +1232,6 @@
         {
           "subdomain": "email.commandcompanies.com",
           "ip": "52.96.164.242"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.165.2"
         },
         {
           "subdomain": "email.commandcompanies.com",
@@ -1458,197 +1259,6 @@
         }
       ]
     },
-    "removed": {
-      "subdomains": [],
-      "services": [
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.104.46.82",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.104.46.82",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.97.47.43",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.97.47.43",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.98.0.69",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.98.0.69",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.109.130",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.109.130",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.18",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.18",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.98",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.98",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.88.34",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.88.34",
-          "port": 443,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.88.82",
-          "port": 80,
-          "protocol": "tcp"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.88.82",
-          "port": 443,
-          "protocol": "tcp"
-        }
-      ],
-      "hosts": [
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:206:15::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:207:459::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:207:869::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:403c::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:4155::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:4834::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:4835::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:4845::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:4847::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:5059::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "2603:1036:302:5061::2"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.104.46.50"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.104.46.82"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.97.47.43"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "40.98.0.69"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.109.130"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.18"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.34"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.111.98"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.87.226"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.88.34"
-        },
-        {
-          "subdomain": "email.commandcompanies.com",
-          "ip": "52.96.88.82"
-        }
-      ]
-    },
     "changed": {
       "fingerprint": [],
       "cert": [],
@@ -1656,67 +1266,6 @@
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-17T12:16:52Z_b624310e",
-      "started_at": "2026-11-17T12:16:52Z",
-      "completed_at": "2026-11-17T12:21:29Z",
-      "subdomain_count": 3,
-      "live_subdomain_count": 3,
-      "host_count": 18,
-      "service_count": 16,
-      "subdomain_names": [
-        "commandcompanies.com",
-        "email.commandcompanies.com",
-        "www.commandcompanies.com"
-      ],
-      "ports_by_sub": {
-        "commandcompanies.com": {
-          "199.16.172.42": [
-            80,
-            443
-          ],
-          "199.16.173.153": [
-            80,
-            443
-          ]
-        },
-        "email.commandcompanies.com": {
-          "40.104.230.242": [
-            80,
-            443
-          ],
-          "52.96.119.178": [
-            80,
-            443
-          ],
-          "52.96.182.194": [
-            80,
-            443
-          ],
-          "52.96.74.178": [
-            80,
-            443
-          ]
-        },
-        "www.commandcompanies.com": {
-          "199.16.172.42": [
-            80,
-            443
-          ],
-          "199.16.173.153": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {
-        "Bootstrap": "5.1.3",
-        "Slider Revolution": "6.8.1",
-        "Yoast SEO": "28.8",
-        "jQuery Migrate": "3.4.1",
-        "Microsoft HTTPAPI": "2.0"
-      }
-    },
     {
       "scan_id": "scan_2026-11-17T18:14:29Z_473b11c8",
       "started_at": "2026-11-17T18:14:29Z",
@@ -9814,6 +9363,68 @@
         "jQuery Migrate": "3.6.0",
         "Microsoft HTTPAPI": "2.0"
       }
+    },
+    {
+      "scan_id": "scan_2026-12-31T05:54:51Z_0755e3ef",
+      "started_at": "2026-12-31T05:54:51Z",
+      "completed_at": "2026-12-31T05:59:57Z",
+      "subdomain_count": 3,
+      "live_subdomain_count": 3,
+      "host_count": 18,
+      "service_count": 16,
+      "subdomain_names": [
+        "commandcompanies.com",
+        "email.commandcompanies.com",
+        "www.commandcompanies.com"
+      ],
+      "ports_by_sub": {
+        "commandcompanies.com": {
+          "199.16.172.42": [
+            80,
+            443
+          ],
+          "199.16.173.153": [
+            80,
+            443
+          ]
+        },
+        "email.commandcompanies.com": {
+          "52.96.113.130": [
+            80,
+            443
+          ],
+          "52.96.113.194": [
+            80,
+            443
+          ],
+          "52.96.113.210": [
+            80,
+            443
+          ],
+          "52.96.113.242": [
+            80,
+            443
+          ]
+        },
+        "www.commandcompanies.com": {
+          "199.16.172.42": [
+            80,
+            443
+          ],
+          "199.16.173.153": [
+            80,
+            443
+          ]
+        }
+      },
+      "tech_versions": {
+        "Bootstrap": "5.1.3",
+        "Slider Revolution": "6.8.3",
+        "Underscore.js": "1.13.8",
+        "Yoast SEO": "29.1",
+        "jQuery Migrate": "3.6.0",
+        "Microsoft HTTPAPI": "2.0"
+      }
     }
   ],
   "dns_readings": {
@@ -9826,12 +9437,12 @@
       ],
       "ns_counted_basis": "everyday",
       "ns_disagreement": null,
-      "read_at": "2026-12-30T23:29:31Z",
+      "read_at": "2026-12-31T05:55:57Z",
       "records": {
         "a": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1770,
+          "ttl": 1766,
           "values": [
             "199.16.172.42",
             "199.16.173.153"
@@ -9852,7 +9463,7 @@
         "dmarc": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1769,
+          "ttl": 1766,
           "values": [
             "v=DMARC1; p=none; pct=100; rua=mailto:dkimreport@commandcompanies.com; ruf=mailto:dkimalert@commandcompanies.com"
           ]
@@ -9860,7 +9471,7 @@
         "mx": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1769,
+          "ttl": 1766,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -9869,7 +9480,7 @@
         "ns": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1246,
+          "ttl": 183,
           "values": [
             "ns73.domaincontrol.com",
             "ns74.domaincontrol.com"
@@ -9878,7 +9489,7 @@
         "txt": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1769,
+          "ttl": 1766,
           "values": [
             "0ed1fe018a0b51be5c4cd34ee5b2364c6b3de8d430",
             "658718cdbbb012d48eae1826676309fccc279216cfaf52f8aaebff06398d1d14",
@@ -9903,7 +9514,7 @@
     "email.commandcompanies.com": {
       "name": "email.commandcompanies.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T23:29:31Z",
+      "read_at": "2026-12-31T05:55:56Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -9914,16 +9525,16 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 5,
+          "ttl": 9,
           "values": [
             "52.96.113.162",
-            "52.96.113.194",
             "52.96.113.226",
-            "52.96.164.114",
-            "52.96.164.210",
-            "52.96.164.242",
+            "52.96.119.98",
+            "52.96.121.2",
+            "52.96.121.34",
             "52.96.164.66",
-            "52.96.165.2"
+            "52.96.223.50",
+            "52.96.91.34"
           ]
         },
         "aaaa": {
@@ -9935,22 +9546,22 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 3,
+          "ttl": 9,
           "values": [
-            "2603:1036:308:2816::2",
-            "2603:1036:308:2818::2",
-            "2603:1036:308:2829::2",
+            "2603:1036:308:2817::2",
+            "2603:1036:308:281b::2",
+            "2603:1036:308:281c::2",
+            "2603:1036:308:282c::2",
             "2603:1036:308:282d::2",
             "2603:1036:308:282e::2",
-            "2603:1036:308:2835::2",
-            "2603:1036:308:283d::2",
+            "2603:1036:308:282f::2",
             "2603:1036:308:285d::2"
           ]
         },
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 3,
+          "ttl": 9,
           "values": [
             "outlook.office365.com"
           ]
@@ -9994,19 +9605,19 @@
       },
       "nx_streak": 0,
       "owners": {
-        "2603:1036:308:2829::2": {
+        "2603:1036:308:281b::2": {
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation"
         },
-        "52.96.164.114": {
+        "2603:1036:308:282d::2": {
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation"
         },
-        "52.96.164.242": {
+        "2603:1036:308:282f::2": {
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation"
         },
-        "52.96.165.2": {
+        "52.96.121.34": {
           "asn": "AS8075",
           "asn_org": "Microsoft Corporation"
         }
@@ -10015,7 +9626,7 @@
     "www.commandcompanies.com": {
       "name": "www.commandcompanies.com",
       "name_status": "exists",
-      "read_at": "2026-12-30T23:29:31Z",
+      "read_at": "2026-12-31T05:55:56Z",
       "records": {
         "a": {
           "cname_chain": [
@@ -10023,7 +9634,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1770,
+          "ttl": 1766,
           "values": [
             "199.16.172.42",
             "199.16.173.153"
@@ -10041,7 +9652,7 @@
         "cname": {
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1770,
+          "ttl": 1766,
           "values": [
             "commandcompanies.com"
           ]
@@ -10052,7 +9663,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1769,
+          "ttl": 1766,
           "values": [
             "10 mx1.hc3765-17.iphmx.com",
             "20 mx2.hc3765-17.iphmx.com"
@@ -10064,7 +9675,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1246,
+          "ttl": 183,
           "values": [
             "ns73.domaincontrol.com",
             "ns74.domaincontrol.com"
@@ -10076,7 +9687,7 @@
           ],
           "health": "ok",
           "status": "NOERROR",
-          "ttl": 1769,
+          "ttl": 1766,
           "values": [
             "0ed1fe018a0b51be5c4cd34ee5b2364c6b3de8d430",
             "658718cdbbb012d48eae1826676309fccc279216cfaf52f8aaebff06398d1d14",
