@@ -10,10 +10,10 @@
     "discovered_via": "manual"
   },
   "scan": {
-    "id": "scan_2027-01-01T07:00:28Z_6c34166b",
-    "started_at": "2027-01-01T07:00:28Z",
-    "completed_at": "2027-01-01T07:02:05Z",
-    "duration_seconds": 97,
+    "id": "scan_2027-01-01T20:24:46Z_c7055166",
+    "started_at": "2027-01-01T20:24:46Z",
+    "completed_at": "2027-01-01T20:26:27Z",
+    "duration_seconds": 101,
     "engine_version": "3.0.0",
     "scanner_origin": "github-actions-ubuntu-azure",
     "tools_run": [
@@ -40,8 +40,8 @@
       "alive": true,
       "is_root": true,
       "discovered_via": "manual",
-      "first_discovered": "2027-01-01T07:02:05Z",
-      "last_seen": "2027-01-01T07:02:05Z",
+      "first_discovered": "2027-01-01T20:26:27Z",
+      "last_seen": "2027-01-01T20:26:27Z",
       "tags": [],
       "reachability": {
         "live": true,
@@ -113,7 +113,7 @@
   ],
   "phantom_subdomains": [],
   "deltas": {
-    "since_scan": "scan_2027-01-01T00:06:21Z_b17a7595",
+    "since_scan": "scan_2027-01-01T07:00:28Z_6c34166b",
     "added": {
       "subdomains": [],
       "services": [],
@@ -131,27 +131,6 @@
     }
   },
   "history": [
-    {
-      "scan_id": "scan_2026-11-18T12:56:51Z_1bb2230f",
-      "started_at": "2026-11-18T12:56:51Z",
-      "completed_at": "2026-11-18T12:58:57Z",
-      "subdomain_count": 1,
-      "live_subdomain_count": 1,
-      "host_count": 1,
-      "service_count": 2,
-      "subdomain_names": [
-        "52.119.65.5"
-      ],
-      "ports_by_sub": {
-        "52.119.65.5": {
-          "52.119.65.5": [
-            80,
-            443
-          ]
-        }
-      },
-      "tech_versions": {}
-    },
     {
       "scan_id": "scan_2026-11-18T18:47:30Z_ee1c14cb",
       "started_at": "2026-11-18T18:47:30Z",
@@ -2633,6 +2612,27 @@
       "scan_id": "scan_2027-01-01T07:00:28Z_6c34166b",
       "started_at": "2027-01-01T07:00:28Z",
       "completed_at": "2027-01-01T07:02:05Z",
+      "subdomain_count": 1,
+      "live_subdomain_count": 1,
+      "host_count": 1,
+      "service_count": 2,
+      "subdomain_names": [
+        "52.119.65.5"
+      ],
+      "ports_by_sub": {
+        "52.119.65.5": {
+          "52.119.65.5": [
+            80,
+            443
+          ]
+        }
+      },
+      "tech_versions": {}
+    },
+    {
+      "scan_id": "scan_2027-01-01T20:24:46Z_c7055166",
+      "started_at": "2027-01-01T20:24:46Z",
+      "completed_at": "2027-01-01T20:26:27Z",
       "subdomain_count": 1,
       "live_subdomain_count": 1,
       "host_count": 1,
