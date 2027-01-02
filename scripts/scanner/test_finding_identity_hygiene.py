@@ -111,7 +111,9 @@ def test_the_parser_uses_the_shared_slug_builder_not_a_local_regex():
     tool. One builder, one place."""
     src = open(rm.__file__).read()
     src = "\n".join(l for l in src.splitlines() if not l.strip().startswith("#"))
-    assert "slug_for_identity(body" in src
+    # 2027-01-02: `identity` is the body, or for a cookie the body without the page nikto met it on
+    assert "slug_for_identity(identity" in src
+    assert 'identity = cookie["identity"] if cookie else body' in src
     assert 'slug = re.sub(r"[^a-z0-9]+", "-", body_lc)' not in src
 
 
@@ -311,3 +313,63 @@ def test_BOTH_producers_emit_a_non_null_key():
     # and neither may pass the bare sentinel through any more
     assert "normalized_key=nkey," not in inspect.getsource(nikto)
     assert "normalized_key=norm_key," not in med.read_text()
+
+
+# ── 2027-01-02: ONE COOKIE, ONE FINDING ─────────────────────────────────────
+# nikto prints the page it was asking for when it first met a cookie, often a file name it made
+# up that run. In the identity, that made one cookie a new finding on every scan (Command, Dec 21
+# to Jan 2: seven "new" findings, all the cookie _hcc, each in that morning's email).
+
+_SEE = "See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+
+
+def _cookie(page, name="_hcc", flag="httponly", tid="000029"):
+    return f"+ [{tid}] {page}: Cookie {name} created without the {flag} flag. {_SEE}"
+
+
+def test_one_cookie_is_one_finding_whatever_page_nikto_met_it_on():
+    # four real pages from Command's stored nikto outputs, and the home page
+    pages = ("/backup.sql", "/199.16.172.68.sql", "/site.tar.gz", "/cgibin/", "/")
+    got = [rm.parse_nikto_findings(_cookie(p), "h.example")[0] for p in pages]
+    assert all(len(f) == 1 for f in got)
+    assert len({f[0].check_name for f in got}) == 1 and len({f[0].normalized_key for f in got}) == 1
+    f = got[0][0]
+    assert f.title == "nikto: [000029] Cookie _hcc created without the httponly flag"
+    assert "backup" not in f.title + f.description, "it is not about a backup"
+    assert "/backup.sql" in f.raw_excerpt, "the page is evidence, and stays there"
+
+
+def test_a_cookie_already_filed_from_the_home_page_keeps_its_id():
+    """vpn.sciimage.com:medium:nikto-000029-cookie-webvpnlogin-created-without-the-httponly-flag,
+    open since 2026-10-21, must not be filed a second time."""
+    (f,), *_ = rm.parse_nikto_findings(_cookie("/", "webvpnlogin"), "vpn.sciimage.com")
+    assert f.check_name == "nikto-000029-cookie-webvpnlogin-created-without-the-httponly-flag"
+
+
+def test_different_cookies_and_different_flags_stay_apart_and_repeats_do_not():
+    out = "\n".join([_cookie("/a", "one"), _cookie("/b", "one"), _cookie("/b", "two"),
+                     _cookie("/b", "one", "secure", "999961")])
+    found, emitted, _ = rm.parse_nikto_findings(out, "h.example")
+    assert len(found) == 3 and len({f.check_name for f in found}) == 3
+    assert emitted == 4, "every line still counts against nikto's own footer"
+
+
+def test_a_page_still_counts_for_everything_that_is_not_a_cookie():
+    a, b = (rm.parse_nikto_findings(f"+ [000134] {p}: Used to view current search catalog configurations.",
+                                    "h.example")[0][0].check_name for p in ("/x/a.asp", "/x/b.asp"))
+    assert a != b
+    assert rm.nikto_cookie("[000155] /siteseed/: Siteseed pre 1.4.2 have 'major' security problems.") is None
+
+
+def test_the_other_nikto_parser_has_the_same_cookie_rule(tmp_path):
+    assert rm.nikto_cookie is _ssot().nikto_cookie
+    from cs_parsers import nikto
+
+    def ids(*lines):
+        f = tmp_path / "nikto.txt"
+        f.write_text("\n".join(("+ Target Hostname:  h.example", "+ Target Port:      443") + lines))
+        return [e.finding_id for e in nikto.parse_nikto_file(f, "h.example", "s1", tmp_path, "2027-01-02T00:00:00Z")]
+
+    one = ids(_cookie("/backup.sql"), _cookie("/site.tar.gz"))
+    assert len(one) == 1 and one == ids(_cookie("/"))
+    assert len(ids(_cookie("/", "one"), _cookie("/", "two"), _cookie("/", "one", "secure", "999961"))) == 3

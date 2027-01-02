@@ -98,7 +98,7 @@ def test_headline_counts_problems_not_inventory_and_names_fixed():
     html, text = _render(new_findings=[HIGH, LOW, INFO], fixed=[FIXED])
     head = "Today: install the missing intermediate certificate on ftp.sciimage.com."
     assert head in html and head in text
-    assert "Also found today, minor, no action needed: a.example: Missing security header." in html
+    assert "Also new, minor: a.example: Missing security header." in html
     assert "informational" not in html and "Detected technologies" not in html
     fix = "Fixed on commandsentry-portal.netlify.app: Next.js Middleware Bypass (CVE-2025-29927)."
     assert fix in html and fix in text

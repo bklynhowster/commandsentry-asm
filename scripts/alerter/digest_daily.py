@@ -25,7 +25,8 @@ each listed finding's remediation, description and CVEs) and hands them here. Th
                     that got riskier unexplained, unrecognized block pages, new or dark hosts
     Fixed since     each real fix, saying what and where
     yesterday
-    one plain line  minor (LOW) items by name; INFO is never mentioned
+    one plain line  minor (LOW) items by name, only ones that are new on that site and
+                    never in a scanner's own words; INFO is never mentioned
 
 Every finding item says what we found, what it means, and the fix and who does it, in
 digest_words' plain words; one problem across sites is one item (www. folded into its
@@ -63,6 +64,14 @@ SEV_ORDER = {"CRITICAL": 1, "HIGH": 2, "MODERATE-HIGH": 3, "MODERATE": 4, "LOW":
 DO_TODAY_SEVERITIES = ("CRITICAL", "HIGH", "MODERATE-HIGH")
 TICKET_SEVERITIES = ("MODERATE",)
 CERT_DAYS = 14          # a certificate this close to expiring is a "do today"
+# 2027-01-02: one heads-up, once, for a certificate somebody has to renew by hand. Before it, the
+# daily filed "expires in about 58 days" under "no action needed", one host at a time as each
+# was scanned, and then said nothing until day 14: on Jan 2 two certificates covering 14 of
+# Command's hosts ended Feb 3 and no email said so.
+CERT_HEADS_UP_DAYS = 30
+# A certificate issued for 90 days (Let's Encrypt, Google) is replaced by a machine, usually
+# around day 30, so a heads-up there would cry wolf. Issued for longer than this: usually by hand.
+CERT_AUTOMATIC_DAYS = 95
 DEEP_SCAN_GAP_DAYS = 30  # "first deep scan since <date>" when the previous one is this old
 
 # The bar's bands, worst first: (key, words, fill, text on fill). Colors that must be
@@ -630,6 +639,78 @@ def cert_days_left(row, now: datetime) -> int | None:
     return None if exp is None else (exp - now).days
 
 
+def _utc(text) -> datetime | None:
+    """testssl's '2027-02-03 18:09' (UTC), or None."""
+    try:
+        return datetime.strptime(str(text or "").strip()[:16], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def by_certificate(rows, now: datetime, brand: dict, names) -> list:
+    """SQL_CERTS_EXPIRING rows (asset_id, title, last_observed_at, not_after, not_before, name,
+    fingerprint) -> one entry per CERTIFICATE, soonest first: {'key', 'name', 'hosts', 'left',
+    'exp' (local), 'by_hand'}. One certificate on eight hosts is one renewal, not eight. A row
+    without a fingerprint (the deep scan's record is gone) stands for itself. PURE."""
+    out: dict = {}
+    for r in rows or []:
+        exp = cert_expiry(r)
+        if exp is None:
+            continue
+        name, fp = (r[5] if len(r) > 5 else None), (r[6] if len(r) > 6 else None)
+        key = fp or f"{r[0]}|{exp:%Y-%m-%d}"
+        start = _utc(r[4]) if len(r) > 4 else None
+        g = out.setdefault(key, {"key": key, "name": name or "", "hosts": set(), "exp_utc": exp,
+                                 "by_hand": bool(start and (exp - start).days > CERT_AUTOMATIC_DAYS)})
+        g["hosts"].add(site_of(r[0], names))
+        g["exp_utc"] = min(g["exp_utc"], exp)
+    for g in out.values():
+        g["left"] = (g["exp_utc"] - now).days
+        g["exp"] = local_time(g["exp_utc"], brand)
+        g["hosts"] = sorted(g["hosts"], key=lambda h: (is_address(h), h))     # names, then addresses
+    return sorted(out.values(), key=lambda g: (g["exp_utc"], g["name"], g["key"]))
+
+
+def cert_hosts_words(cert: dict) -> str:
+    """'api, test and www, and the addresses 24.38.70.14 and 24.157.51.86' — under a wildcard
+    certificate's own name the shared ending is said once, by the name. PURE."""
+    tail = cert["name"][1:] if cert["name"].startswith("*.") else ""
+    named = [h[:-len(tail)] if tail and h.endswith(tail) else h for h in cert["hosts"] if not is_address(h)]
+    addrs = [h for h in cert["hosts"] if is_address(h)]
+    return ", and ".join(x for x in (
+        _and(named), (f"the address{'es' if len(addrs) != 1 else ''} " + _and(addrs)) if addrs else "") if x)
+
+
+def cert_heads_up(certs: list, told) -> tuple:
+    """(one This-week card or None, [told records]): the certificates renewed by hand that end in
+    CERT_DAYS+1 to CERT_HEADS_UP_DAYS days, each said once. `told` None = no record = said. PURE."""
+    due = [c for c in certs if c["by_hand"] and CERT_DAYS < c["left"] <= CERT_HEADS_UP_DAYS
+           and told_rule.cert_key(c["key"]) not in (told or {})]
+    if not due:
+        return None, []
+    n, hosts = len(due), sorted({h for c in due for h in c["hosts"]})
+    first = due[0]["exp"]
+    same_day = all(c["exp"].date() == first.date() for c in due)
+    day = f"{first:%A}, {_day(first)}"
+    label = [c["name"] or c["hosts"][0] for c in due]
+    title = (f"The {label[0]} certificate expires {day}" if n == 1 else
+             f"{_n(n).capitalize()} certificates expire {day}" if same_day else
+             f"{_n(n).capitalize()} certificates expire soon, the first on {day}")
+    return ({"kind": "cert", "severity": "MODERATE", "title": title,
+             "body": (f"{'It covers' if n == 1 else 'Between them they cover'} {len(hosts)} "
+                      f"host{'s' if len(hosts) != 1 else ''}. After that, anyone who connects gets a security "
+                      f"warning first. Certificates like {'this' if n == 1 else 'these'} are usually renewed by "
+                      f"hand, and a month is plenty of time, which is how they get missed."),
+             "lines": [f"{l}: {cert_hosts_words(c)}" + ("" if same_day else f" (expires {_day(c['exp'])})")
+                       for l, c in zip(label, due)],
+             "sites": hosts, "who": "it", "why": "", "tag": "",
+             "do": (f"Renew {'it' if n == 1 else 'them'} before then, and install the new "
+                    f"one{'' if n == 1 else 's'} on every host listed."),
+             "headline": f"renew {'the ' + label[0] + ' certificate' if n == 1 else _n(n) + ' certificates'} "
+                         f"before {_day(first)}"},
+            [(told_rule.cert_key(c["key"]), "MODERATE", "daily") for c in due])
+
+
 def deny_words(denies) -> str:
     """'HTTP 403 x3' — the shape of the deny pages nobody recognized."""
     by: dict = {}
@@ -825,8 +906,13 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
                 hints=None, brand=None, stale_words=None, stale_intro="",
                 stale_note="", details=None, told=None, not_responding=None,
                 reach_checks=None, quiet_where=None, gaps_to_approver=False,
-                port_notices=None, own=None) -> dict:
+                port_notices=None, own=None, plain=None, open_before=None) -> dict:
     """Everything the two renderers need, decided once. PURE.
+
+    `open_before` [(asset_id, title)]: what was already open on these hosts when the window
+    began; a minor problem that was there then is not news now, whatever id it was filed under.
+    `plain` {finding_id: plain_what}: the portal's plain sentence, for a minor finding the words
+    table does not cover.
 
     Job 3s ("say it once"): `told` is the record of what was told ({finding_id: row});
     None = no record (table missing or unreadable) = today's email, unfiltered. With a
@@ -987,35 +1073,46 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
                    "headline": f"check the web firewall in front of {where_words(stopped)} is on and blocking"})
 
     # 4. certificates about to expire — one item, however many (two near-identical cards
-    # for ftp. and pm. on 10-22 read as the same thing twice)
-    soon = []
-    for r in certs or []:
-        left = cert_days_left(r, window_end)
-        if left is None or left > CERT_DAYS:
-            continue
-        soon.append((left, r[0], local_time(cert_expiry(r), brand)))
+    # for ftp. and pm. on 10-22 read as the same thing twice), counted by certificate: one
+    # certificate on eight hosts is one renewal
+    all_certs = by_certificate(certs, window_end, brand, names)
+    soon = [c for c in all_certs if c["left"] <= CERT_DAYS]
     if soon:
-        soon.sort()
-        def when(left, exp):
-            on = f"{exp:%A}, {_day(exp)}"
-            return (f"expired {on}" if left < 0 else "expires today" if left == 0 else
-                    f"expires {on} ({left} day{'s' if left != 1 else ''})")
+        def when(c):
+            on = f"{c['exp']:%A}, {_day(c['exp'])}"
+            return (f"expired {on}" if c["left"] < 0 else "expires today" if c["left"] == 0 else
+                    f"expires {on} ({c['left']} day{'s' if c['left'] != 1 else ''})")
+
+        def what(c):
+            return c["hosts"][0] if len(c["hosts"]) == 1 else (c["name"] or c["hosts"][0])
         first = soon[0]
         if len(soon) == 1:
-            title = f"Renew the certificate on {first[1]}"
-            body = (f"It {when(first[0], first[2])}. After that, every browser that visits gets a "
+            title = f"Renew the certificate on {first['hosts'][0]}" if len(first["hosts"]) == 1 else \
+                    f"Renew the {what(first)} certificate, on {len(first['hosts'])} hosts"
+            body = (f"It {when(first)}. After that, every browser that visits gets a "
                     f"full-page security warning, which is a great way to lose a customer.")
-            lines = []
+            lines = [] if len(first["hosts"]) == 1 else [f"{what(first)}: {cert_hosts_words(first)}"]
         else:
-            title = f"Renew {_n(len(soon))} certificates, the first by {first[2]:%A}"
+            title = f"Renew {_n(len(soon))} certificates, the first by {first['exp']:%A}"
             body = ("After each one lapses, every browser that visits gets a full-page security "
                     "warning. They don't renew themselves out of guilt.")
-            lines = [f"{h}: {when(l, e)}" for l, h, e in soon]
-        do.append({"kind": "cert", "severity": "HIGH" if first[0] <= 3 else "MODERATE-HIGH",
+            lines = [f"{what(c)}: {when(c)}" + (f", on {cert_hosts_words(c)}" if len(c["hosts"]) > 1 else "")
+                     for c in soon]
+        do.append({"kind": "cert", "severity": "HIGH" if first["left"] <= 3 else "MODERATE-HIGH",
                    "title": title, "body": body, "lines": lines, "who": "it",
                    "do": ("Install a renewed certificate before it lapses. If the same certificate covers other "
                           "servers (a *.yourdomain certificate usually does), install the new one on all of them."),
-                   "sites": [h for _l, h, _e in soon], "why": "", "tag": ""})
+                   "sites": [h for c in soon for h in c["hosts"]], "certs": len(soon), "why": "", "tag": ""})
+    # A certificate's own warning row is the certificate cards' business (above and the heads-up
+    # below), never a finding card or a minor line beside them: it is a countdown, not a change.
+    # A certificate whose start date was not recorded gets no heads-up (by hand or by machine?
+    # unknown), so its row stays and speaks for it.
+    near = {h for c in soon for h in c["hosts"]}
+    counted = {r[0] for r in certs or [] if (len(r) > 4 and _utc(r[4])) or site_of(r[0], names) in near}
+    changed, created, reconfirmed = (
+        [r for r in rows if not ((dw_words.family_of(r[2])[0] or {}).get("key") == "cert-expiring"
+                                 and (r[1] in counted or (r[3] or "").upper() == "LOW"))]
+        for rows in (changed, created, reconfirmed))
 
     # This week (was "Worth a ticket" — Howie, 10-22: "We don't have any tickets")
     ticket += rule(group_problems(pick(changed, TICKET_SEVERITIES), names, prev_deep, hints,
@@ -1025,6 +1122,9 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
     ticket += rule(group_problems(pick(reconfirmed, DO_TODAY_SEVERITIES + TICKET_SEVERITIES),
                                   names, prev_deep, hints, window_start,
                                   tag="Confirmed by a second scan", details=details, own=own))
+    cert_item, cert_told = cert_heads_up(all_certs, told)
+    if cert_item:
+        ticket.append(cert_item)
     if quiet_item:
         ticket.append(quiet_item)
     # Ratings that went up: only the sites today's list does not already explain (the
@@ -1066,7 +1166,12 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
     if dark_assets:
         def _last(r):
             v = r[4] if isinstance(r[4], dict) else {}
-            return f"last answered {v['last_seen']}" if v.get("last_seen") else "last answer unknown"
+            try:        # the database's own timestamp, never printed as it is (Dec 30 sent
+                t = datetime.fromisoformat(str(v.get("last_seen") or ""))     # "2026-12-16T02:40:43.445309+00:00")
+            except ValueError:
+                return "last answer unknown"
+            t = local_time(t if t.tzinfo else t.replace(tzinfo=timezone.utc), brand)
+            return f"last answered {_day(t)}, {_clock(t)}"
         ticket.append({"kind": "dark", "severity": "",
                        "title": f"{len(dark_assets)} host{'s' if len(dark_assets) != 1 else ''} stopped answering",
                        "lines": [f"{r[0]}: {_last(r)}" for r in dark_assets], "sites": [], "why": "",
@@ -1143,10 +1248,9 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
                      "lines": [f"{x}: {how(started_rows[x])}." for x in started]})
 
     # The quiet line
-    low_rows = pick(created + changed, ("LOW",))
-    low = len(low_rows)
+    minor = minor_items(pick(changed, ("LOW",)), pick(created, ("LOW",)), names, open_before, plain)
+    low = sum(len(sites_) for sites_, _t in minor)
     info = len(pick(created + changed, ("INFO",)))
-    minor = [(site_of(r[1], names), dw_words.words(r[2])["title"]) for r in low_rows]
 
     # The bar
     now_b, then_b = site_bands(site_rows)
@@ -1162,13 +1266,14 @@ def build_model(*, window_start, window_end, new_findings, confirmed, regressed,
         "since": since_words(window_start, window_end, brand),
         "change": change_words(now_c, then_c, now_b, then_b, since_words(window_start, window_end, brand)) if now_b else "",
         "degraded": bool(not gaps_to_approver and (stale_assets or canary_violations or checks_stopped)),
-        "headline": headline(n_do, n_ticket, do, ticket, since=since_words(window_start, window_end, brand)),
+        "headline": headline(n_do, n_ticket, do, ticket, since=since_words(window_start, window_end, brand),
+                             minor=len(minor)),
         "still_open": [],
         "minor": minor,
         "port_notices": [{"finding_id": r[0], "name": r[1], "port": r[2], "kind": r[3]}
                          for r in (port_notices or [])],
         "baseline": baseline or {},
-        "told_full": told_rule.records(shown, member_sev, "daily") + quiet_told,
+        "told_full": told_rule.records(shown, member_sev, "daily") + quiet_told + cert_told,
         "ours": ours,
     }
 
@@ -1192,22 +1297,59 @@ def open_words(bl: dict) -> str:
     return ", ".join(parts)
 
 
-def minor_words(minor: list) -> str:
-    """'Also found today, no action needed: OCSP stapling not enabled (myorders.unimacgraphics.com).'"""
+def _and(items) -> str:
+    """'a', 'a and b', 'a, b and c'"""
+    xs = list(items)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
+
+
+def minor_items(changed, created, names, open_before=None, plain=None) -> list:
+    """[(sites, words)] — the minor (LOW) problems that are news, one entry per problem. PURE.
+
+    2027-01-02, Howie on that morning's Command daily ("It's pretty crappy"). All three of its
+    minor items were wrong: two were one cookie, already open on both sites since December and
+    filed again under a new id, printed as the scanner's own output line; the third was a
+    countdown. So: a problem already open on that site when the window began is not news
+    (`open_before`; one that was fixed and came back is); the same problem on several sites is
+    one entry; and a scanner's line is never printed: the words table says it, or the portal's
+    plain sentence does, or the line only points at the portal."""
+    had = {(site_of(a, names), dw_words.family_key(t)) for a, t in open_before or []}
+    out: dict = {}
+    for r, back in [(r, True) for r in changed] + [(r, False) for r in created]:
+        site, fam = site_of(r[1], names), dw_words.family_key(r[2])
+        if not back and (site, fam) in had:
+            continue
+        if dw_words.is_raw(r[2]):
+            # its own entry: two scanner lines nothing translates are not known to be one problem
+            said = re.split(r"(?<=[.!?])\s", ((plain or {}).get(r[0]) or "").strip())[0].rstrip(".")
+            out[("raw", r[0])] = ({site}, said)
+        else:
+            out.setdefault(fam, (set(), dw_words.words(r[2])["title"]))[0].add(site)
+    return [(sorted(sites), words) for sites, words in out.values()]
+
+
+def minor_words(minor: list, alone: bool = True) -> str:
+    """'Minor: unimacgraphics.com sets a cookie (sid) without one of the browser's safety switches.'
+    `alone` False (the email has other items above) says 'Also new, minor: ...'."""
     if not minor:
         return ""
+    lead = "Minor" if alone else "Also new, minor"
     if len(minor) <= 3:
-        def one(s_, t):
+        def one(sites, t):
+            if not t:
+                return f"one more on {_and(sites)}, described in the portal"
+            who = sites[0] if len(sites) == 1 else f"{_and(sites)}: each one"
             if t.startswith("its "):
-                return f"{s_}'s {t[4:]}"
+                return f"{who}'s {t[4:]}"
             if t.startswith("it "):
-                return f"{s_} {t[3:]}"
-            return f"{s_}: {t}"
-        return "Also found today, minor, no action needed: " + "; ".join(one(s_, t) for s_, t in minor) + "."
-    return f"Also found today: {len(minor)} minor issues, no action needed. They're listed in the portal."
+                return f"{who} {t[3:]}"
+            return f"{_and(sites)}: {t[0].lower() + t[1:] if re.match(r'(?:An?|The|This|These|It) ', t) else t}"
+        return f"{lead}: " + "; ".join(one(s_, t) for s_, t in minor) + "."
+    return f"{lead}: {_n(len(minor))} small things, listed in the portal."
 
 
-def headline(n_do: int, n_ticket: int, do=None, ticket=None, still=None, since: str = "yesterday") -> str:
+def headline(n_do: int, n_ticket: int, do=None, ticket=None, still=None, since: str = "yesterday",
+             minor: int = 0) -> str:
     """The first thing read says what to do. One item: name it (Howie, 10-22, on "One thing
     for today. That's it." above a block of numbers: "What do I have to do with this?")."""
     def first(items):
@@ -1229,6 +1371,9 @@ def headline(n_do: int, n_ticket: int, do=None, ticket=None, still=None, since: 
         n = len(still)
         return (f"Nothing new since {since}. {_n(n).capitalize()} thing{'s' if n != 1 else ''} "
                 f"still open, below.")
+    # 2027-01-02: "Nothing new since Wednesday" sat above "Also found today". One of them was wrong.
+    if minor:
+        return f"{_n(minor).capitalize()} small thing{'s' if minor != 1 else ''} since {since}, nothing urgent."
     return f"Nothing new since {since}."
 
 
@@ -1241,7 +1386,8 @@ def with_still_open(model: dict, picks: list, plain: dict | None = None) -> dict
              for i in (picks or [])[:STILL_OPEN_MAX]]
     model["still_open"] = lines
     model["headline"] = headline(len(model["do"]), len(model["ticket"]), model["do"], model["ticket"],
-                                 still=lines, since=model.get("since", "yesterday"))
+                                 still=lines, since=model.get("since", "yesterday"),
+                                 minor=len(model.get("minor") or []))
     # "daily": digest_told.last_full_in admits only 'daily' and 'weekly' (20261023c); the key's
     # still-open: prefix is what keeps these rows apart.
     model["told_full"] = list(model.get("told_full") or []) + [
@@ -1257,7 +1403,8 @@ def hero_words(model: dict) -> tuple:
     says what to do (10-22). Any other day, or a headline someone else set, is left as it is. PURE."""
     do, ticket = model.get("do") or [], model.get("ticket") or []
     still = model.get("still_open") or []
-    said = headline(len(do), len(ticket), do, ticket, still=still, since=model.get("since", "yesterday"))
+    said = headline(len(do), len(ticket), do, ticket, still=still, since=model.get("since", "yesterday"),
+                    minor=len(model.get("minor") or []))
     if model.get("headline") != said:
         return model.get("headline", ""), "", []
     one = do[0] if len(do) == 1 else ticket[0] if not do and len(ticket) == 1 else None
@@ -1292,6 +1439,8 @@ def subject(model: dict, product_name: str) -> str:
         what = f"nothing urgent, {n_ticket} this week"
     elif model.get("still_open"):
         what = f"nothing new, {len(model['still_open'])} still open"
+    elif model.get("minor"):
+        what = f"{len(model['minor'])} small thing{'s' if len(model['minor']) != 1 else ''}"
     else:
         what = "nothing new"
     prefix = f"[{product_name}] " if product_name else ""
@@ -1680,7 +1829,7 @@ def render_html(model: dict, *, portal_url: str = "", product_name: str = "") ->
                  for l in model["still_open"]]
     quiet = []
     if model.get("minor"):
-        quiet.append(minor_words(model["minor"]))
+        quiet.append(minor_words(model["minor"], alone=not (model["do"] or model["ticket"])))
     quiet.extend(f"New service answering on {n['name']}: {n['port']}/tcp ({n['kind']})."
                  for n in model.get("port_notices", []))
     if quiet:
@@ -1768,7 +1917,7 @@ def render_text(model: dict, *, portal_url: str = "", product_name: str = "") ->
             out.append(f"  - {l['text']}")
         out.append("")
     if model.get("minor"):
-        out.append(minor_words(model["minor"]))
+        out.append(minor_words(model["minor"], alone=not (model["do"] or model["ticket"])))
     for n in model.get("port_notices", []):
         out.append(f"New service answering on {n['name']}: {n['port']}/tcp ({n['kind']}).")
     if portal_url:

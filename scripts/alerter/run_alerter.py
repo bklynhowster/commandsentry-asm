@@ -1073,18 +1073,26 @@ def _read_site_map(conn):
 # here (10 minutes of slack: the observing scan finishes when it writes the finding).
 SQL_CERTS_EXPIRING = """
 SELECT DISTINCT ON (f.asset_id) f.asset_id, f.title, f.last_observed_at,
-       (SELECT e->>'finding'
-          FROM public.scan_run r2
-          JOIN public.scan_run_artifacts a2 ON a2.scan_run_id = r2.scan_run_id
-          CROSS JOIN LATERAL jsonb_array_elements(
-                CASE WHEN jsonb_typeof(a2.content_jsonb) = 'array' THEN a2.content_jsonb ELSE '[]'::jsonb END) e
-         WHERE r2.asset_id = f.asset_id
-           AND a2.tool_name = 'testssl.sh'
-           AND e->>'id' = 'cert_notAfter'
-         ORDER BY r2.completed_at DESC NULLS LAST
-         LIMIT 1) AS not_after
+       c.not_after, c.not_before, c.name, c.fingerprint
   FROM public.findings f
   JOIN public.assets a ON a.asset_id = f.asset_id
+  LEFT JOIN LATERAL (
+       -- the newest deep scan that recorded an end date. A host answering on two addresses
+       -- lists its certificate once per address: the soonest end date counts.
+       SELECT min(e->>'finding') FILTER (WHERE e->>'id' = 'cert_notAfter')          AS not_after,
+              min(e->>'finding') FILTER (WHERE e->>'id' = 'cert_notBefore')         AS not_before,
+              min(e->>'finding') FILTER (WHERE e->>'id' = 'cert_commonName')        AS name,
+              min(e->>'finding') FILTER (WHERE e->>'id' = 'cert_fingerprintSHA256') AS fingerprint
+         FROM public.scan_run r2
+         JOIN public.scan_run_artifacts a2 ON a2.scan_run_id = r2.scan_run_id
+        CROSS JOIN LATERAL jsonb_array_elements(
+              CASE WHEN jsonb_typeof(a2.content_jsonb) = 'array' THEN a2.content_jsonb ELSE '[]'::jsonb END) e
+        WHERE r2.asset_id = f.asset_id
+          AND a2.tool_name = 'testssl.sh'
+        GROUP BY r2.scan_run_id, r2.completed_at
+       HAVING count(*) FILTER (WHERE e->>'id' = 'cert_notAfter') > 0
+        ORDER BY r2.completed_at DESC NULLS LAST
+        LIMIT 1) c ON true
  WHERE a.ownership = 'owned'
    AND a.discovery_status = 'confirmed_live'
    AND f.current_status::text IN ('detected', 'confirmed', 'open', 'regressed')
@@ -1119,6 +1127,19 @@ SELECT ids.asset_id,
 SQL_FINDING_HINTS = """
 SELECT finding_id, remediation, description, cve, description_synth, description_source, impact
   FROM public.findings WHERE finding_id = ANY(%s::text[])
+"""
+
+
+# What was already open on these hosts when the window began (2027-01-02): a minor problem that
+# was there then is not news, whatever id the scanner filed it under this time. One that was
+# fixed and came back is not in here: its old row is closed.
+SQL_OPEN_BEFORE = """
+SELECT asset_id, title
+  FROM public.findings
+ WHERE asset_id = ANY(%s::text[])
+   AND first_detected_at <= %s
+   AND severity::text <> 'INFO'
+   AND current_status::text IN ('detected', 'confirmed', 'open', 'regressed')
 """
 
 
@@ -1634,7 +1655,8 @@ def _digest_model(*, window_start, window_end, new_findings, confirmed, regresse
                   hints=None, brand=None, discovery_stale_hours=24,
                   deepscan_stale_hours=192, details=None, told=None,
                   not_responding=None, reach_checks=None, quiet_where=None,
-                  gaps_to_approver=False, port_notices=None, own=None) -> dict:
+                  gaps_to_approver=False, port_notices=None, own=None,
+                  plain=None, open_before=None) -> dict:
     """KB 12 job 3l — every part of the old email, sorted into Do today / Worth a ticket /
     Off your plate by digest_daily.build_model. The stale-host wording stays this file's
     (stale_row_words, note 320)."""
@@ -1650,7 +1672,7 @@ def _digest_model(*, window_start, window_end, new_findings, confirmed, regresse
         stale_note=stale_overdue_note(discovery_stale_hours, deepscan_stale_hours),
         details=details, told=told, not_responding=not_responding,
         reach_checks=reach_checks, quiet_where=quiet_where, gaps_to_approver=gaps_to_approver,
-        port_notices=port_notices, own=own,
+        port_notices=port_notices, own=own, plain=plain, open_before=open_before,
     )
 
 
@@ -2760,6 +2782,12 @@ def main() -> int:
         hint_rows = _soft("remediation hints", SQL_FINDING_HINTS, (hint_ids,)) if hint_ids else []
         hints, details = hints_and_details(hint_rows)
         own = own_words(hint_rows)
+        # the minor line: what was already there, and the portal's plain words
+        minor_rows = [r for r in list(new_findings) + list(regressed) if (r[3] or "").upper() == "LOW"]
+        minor_hosts = sorted({r[1] for r in minor_rows})
+        open_before = _soft("already open", SQL_OPEN_BEFORE, (minor_hosts, window_start)) if minor_hosts else []
+        minor_plain = (dict(_soft("plain words (minor)", SQL_PLAIN_WHAT, (sorted({r[0] for r in minor_rows}),)))
+                       if minor_rows else {})
         brand = _dd.load_brand()
         # Job 3s — say it once: mark told findings now closed (real runs only, sent or not),
         # then read the record; None (no table yet) = today's email.
@@ -2784,7 +2812,7 @@ def main() -> int:
             discovery_stale_hours=discovery_stale_hours, deepscan_stale_hours=deepscan_stale_hours,
             details=details, told=told, not_responding=not_responding,
             reach_checks=reach_checks, quiet_where=quiet_where, gaps_to_approver=gate,
-            port_notices=port_notices, own=own,
+            port_notices=port_notices, own=own, plain=minor_plain, open_before=open_before,
         )
         # KB 12, the Command daily: its own "still open" lines, in Sentry's voice (the voice path,
         # Prodex, has its own "Still sitting there" below). Off since 2026-12-03: DAILY_LISTS_OLD_OPEN.

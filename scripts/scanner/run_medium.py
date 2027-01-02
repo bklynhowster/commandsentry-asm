@@ -5037,10 +5037,14 @@ try:
     from cs_parsers.common import (  # noqa: E402
         deterministic_finding_key,
         is_contentless_array_ref,
+        nikto_cookie,
         parse_options_methods,
         strip_volatile_tokens,
     )
 except Exception:  # pragma: no cover
+    def nikto_cookie(_t):
+        return None
+
     def is_contentless_array_ref(text):
         return bool(re.search(r"\barray\(0x[0-9a-f]+\)", text or "", re.I))
 
@@ -5115,6 +5119,7 @@ def parse_nikto_findings(
     findings: list[MediumFinding] = []
     nikto_emitted = 0
     we_promoted = 0
+    cookies_seen: set = set()
 
     for line in stdout.splitlines():
         line = line.rstrip()
@@ -5136,6 +5141,16 @@ def parse_nikto_findings(
         if NIKTO_HEADER_DEDUP_PATTERN in description:
             continue
 
+        # One cookie is one finding, whatever page nikto met it on (2027-01-02; the why is at
+        # cs_parsers.common.nikto_cookie). `body` keeps the page, for the raw excerpt.
+        cookie = nikto_cookie(body)
+        if cookie:
+            if (nikto_id, cookie["name"]) in cookies_seen:
+                continue
+            cookies_seen.add((nikto_id, cookie["name"]))
+        said = f"[{nikto_id}] {cookie['what']}" if cookie else body
+        identity = cookie["identity"] if cookie else body
+
         severity = _nikto_severity_for_id(nikto_id)
         we_promoted += 1
 
@@ -5145,7 +5160,7 @@ def parse_nikto_findings(
         # the dedup view collapses N distinct findings on the shared key with
         # member_finding_ids intact.
         norm_key = None
-        title = f"nikto: {body[:120]}"
+        title = f"nikto: {said[:120]}"
         _hd = extract_header_disclosure(description)
         if _hd:
             _bucket, _nkey = classify_nikto_header(_hd[0], _hd[1])
@@ -5169,14 +5184,14 @@ def parse_nikto_findings(
             continue
 
         # ⑥ — volatile tokens stripped before slugging, so identity is stable run to run.
-        slug = slug_for_identity(body, f"finding-{we_promoted}")
+        slug = slug_for_identity(identity, f"finding-{we_promoted}")
         findings.append(MediumFinding(
             check_name=f"nikto-{slug}",
             title=title,
             severity=severity,
             category="dast",
             description=(
-                f"Nikto reported on {hostname}: {body}. Review the raw "
+                f"Nikto reported on {hostname}: {said}. Review the raw "
                 f"nikto output artifact for full context including OSVDB ref "
                 f"and the exact URL probed."
             ),
@@ -5184,7 +5199,7 @@ def parse_nikto_findings(
             raw_excerpt=body[:1500],
             # (relay 436 T2) never NULL — see cs_parsers.common.
             normalized_key=deterministic_finding_key(
-                "nikto", norm_key, body, f"finding-{we_promoted}"),
+                "nikto", norm_key, identity, f"finding-{we_promoted}"),
         ))
 
     return findings, nikto_emitted, we_promoted

@@ -113,6 +113,14 @@ FAMILIES = (
     {"key": "hsts", "match": r"^HSTS not enabled", "who": "it", "minor": True,
      "title": "it doesn't tell browsers to always use a secure connection (HSTS)",
      "why": "", "do": "", "fixed": "HSTS is on"},
+    {"key": "cookie-scripts", "match": r"\bCookie (\S+) created without the httponly flag", "who": "it",
+     "minor": True,
+     "title": "it sets a cookie ({x}) that scripts on the page are allowed to read",
+     "why": "", "do": "", "fixed": "the cookie ({x}) is hidden from scripts"},
+    {"key": "cookie-plain", "match": r"\bCookie (\S+) created without the secure flag", "who": "it",
+     "minor": True,
+     "title": "it sets a cookie ({x}) that can travel over an unencrypted connection",
+     "why": "", "do": "", "fixed": "the cookie ({x}) only travels encrypted"},
     {"key": "auth-bypass", "match": r"Authentication Bypass", "who": "it",
      "title": "{title}",
      "why": "A way past the login, found by hand.",
@@ -359,6 +367,18 @@ def is_out_of_date(finding_id: str | None, title: str | None) -> bool:
                 or (family_of(title)[0] or {}).get("key") == "out-of-date")
 
 
+# A title only a scanner could love: a tool's own name or test number, or a web address in it.
+_RAW = re.compile(r"^(?:nikto|nuclei|testssl)\b|\[\d{2,}\]|https?://", re.I)
+
+
+def is_raw(title: str | None) -> bool:
+    """True when a title is a scanner's own output line and no plain words cover it: it never
+    goes in an email as it is (2027-01-02: "nikto: [000029] /backup.sql: Cookie _hcc created
+    without the httponly flag. See: https://developer.mozilla.org/en-US/docs/Web/H")."""
+    t = unescape(title or "").strip()
+    return bool(_RAW.search(t)) and not plugin_of(t) and family_of(t)[0] is None
+
+
 def family_key(title: str | None) -> str:
     """What groups 'the same problem': a plugin by its slug, a family by its key (with what it
     names, so WordPress and PHP stay apart), or the lower-cased title for anything else."""
@@ -368,6 +388,6 @@ def family_key(title: str | None) -> str:
     f, m = family_of(title)
     if not f:
         return unescape(title or "").strip().lower()
-    if f["key"] in ("version-unknown", "out-of-date") and m and m.groups():
+    if f["key"] in ("version-unknown", "out-of-date", "cookie-scripts", "cookie-plain") and m and m.groups():
         return f"{f['key']}:{m.group(1).strip().lower()}"
     return f["key"]
