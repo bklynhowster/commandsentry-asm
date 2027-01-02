@@ -32,6 +32,7 @@ from .common import (
     canonical_asset_id,
     deterministic_finding_key,
     is_contentless_array_ref,
+    nikto_cookie,
     parse_options_methods,
     is_fqdn_in_scope,
     FindingEvent,
@@ -358,7 +359,13 @@ def parse_nikto_file(
                     title = f"nikto[{test_id}]: HTTP methods allowed: {', '.join(methods)}"
                 else:
                     title = f"nikto[{test_id}]: {desc[:120]}"
-            fid = stable_finding_id(event_asset_id, "nikto", f"id-{test_id}", matched_at)
+            # One cookie is one finding, whatever page nikto met it on (2027-01-02, the same
+            # rule as run_medium's parser; the why is at common.nikto_cookie). The cookie's
+            # name takes the page's place: two cookies on one page are two findings.
+            cookie = nikto_cookie(desc)
+            fid = (stable_finding_id(event_asset_id, "nikto", f"id-{test_id}:cookie:{cookie['name']}", "")
+                   if cookie else
+                   stable_finding_id(event_asset_id, "nikto", f"id-{test_id}", matched_at))
             if fid in seen_finding_ids:
                 continue
             seen_finding_ids.add(fid)

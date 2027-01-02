@@ -56,6 +56,16 @@ def still_key(finding_id: str) -> str:
     return STILL_PREFIX + (finding_id or "")
 
 
+# 2027-01-02: a certificate's one heads-up (digest_daily.cert_heads_up), said once per
+# certificate, under its own key like the two above. A renewed certificate is a new one: new
+# fingerprint, new key.
+CERT_PREFIX = "cert-soon:"
+
+
+def cert_key(certificate: str) -> str:
+    return CERT_PREFIX + (certificate or "")
+
+
 def named_lately(item: dict, told: dict, now, days: int = STILL_GAP_DAYS) -> bool:
     """True when any finding behind the item was named in a 'still open' line inside the gap. PURE."""
     for f in item.get("finding_ids") or []:

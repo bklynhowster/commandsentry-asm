@@ -138,7 +138,7 @@ def test_every_part_of_the_old_email_has_a_home():
     assert kinds("done") == ["fixed", "back", "blocking"]
     assert m["low"] == 1 and m["info"] == 1
     assert m["degraded"] and m["headline"] == "Five things for today, six for this week."
-    assert m["minor"] == [("e.example", "Header missing")]
+    assert m["minor"] == [(["e.example"], "Header missing")]
 
 
 WAF = "No enforcing WAF in front of live application"

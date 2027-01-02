@@ -178,7 +178,7 @@ def test_the_html_digest_groups_merges_collapses_and_links(monkeypatch):
     assert "Finding ID" not in html
     assert 'href="https://portal.example/findings/f-csp"' in html
     # 3l rework (Howie, 10-22): a minor item is named in one plain line; INFO is not mentioned
-    assert "Also found today, minor, no action needed:" in html and "informational" not in html
+    assert "Also new, minor: " in html and "informational" not in html
     assert "commandsentry_medium" not in html, "a scanner's raw label never reaches the reader"
     assert "dry-run classification" not in html and "FortiWeb" not in html
 
@@ -187,7 +187,7 @@ def test_the_plaintext_digest_KEEPS_the_finding_id():
     """⛔ P2's exception. Plaintext is what gets grepped and pasted into a ticket."""
     text = A.render_text(**_render())
     assert "(f-csp)" in text
-    assert "Also found today, minor, no action needed:" in text
+    assert "Also new, minor: " in text
     assert "Google Cloud Armor" not in text and "dry-run classification" not in text
 
 

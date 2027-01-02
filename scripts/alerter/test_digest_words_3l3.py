@@ -149,14 +149,14 @@ def test_a_certificate_ends_when_it_says_not_when_the_day_count_rounds_to():
 
 def test_the_minor_line_names_the_site_and_never_jokes():
     assert dd.minor_words([]) == ""
-    one = dd.minor_words([("myorders.u.com", w.words("OCSP stapling not enabled")["title"])])
-    assert one == ("Also found today, minor, no action needed: myorders.u.com doesn't staple its certificate "
+    one = dd.minor_words([(["myorders.u.com"], w.words("OCSP stapling not enabled")["title"])])
+    assert one == ("Minor: myorders.u.com doesn't staple its certificate "
                    "status (a speed nicety, not a hole).")
-    assert dd.minor_words([("a.com", "its domain doesn't limit x")]) == \
-        "Also found today, minor, no action needed: a.com's domain doesn't limit x."
-    assert "::" not in dd.minor_words([("a.com", "Banner: changed")])
-    many = dd.minor_words([(f"s{i}.com", "x") for i in range(4)])
-    assert many == "Also found today: 4 minor issues, no action needed. They're listed in the portal."
+    assert dd.minor_words([(["a.com"], "its domain doesn't limit x")]) == \
+        "Minor: a.com's domain doesn't limit x."
+    assert "::" not in dd.minor_words([(["a.com"], "Banner: changed")])
+    many = dd.minor_words([([f"s{i}.com"], "x") for i in range(4)])
+    assert many == "Minor: four small things, listed in the portal."
 
 
 def test_a_guess_does_not_set_a_sites_level_now_or_a_week_ago():

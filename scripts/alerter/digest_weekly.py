@@ -352,7 +352,7 @@ def build_weekly(*, now, window_start, window_end, days, sites, opened, closed, 
         stale_intro=stale_intro, stale_note=stale_note, gaps_to_approver=gaps_to_approver)
     # job 4x: with an approver, Sentry's own gaps are in daily["ours"] (his strip only), not here
     do = [i for i in daily["do"] if i["kind"] in ("coverage", "cert")]
-    n_certs = sum(len(i.get("sites", [])) for i in do if i["kind"] == "cert")
+    n_certs = sum(i.get("certs") or len(i.get("sites", [])) for i in do if i["kind"] == "cert")
     # Job 3s (plan re-check MF2): ONE grouping over every open problem the week considers,
     # so a family with a young serious member and old overdue ones is one item, printed once.
     rows_all = list(open_serious) + list(overdue) + list(gaps)

@@ -637,6 +637,34 @@ def is_contentless_array_ref(text):
     return bool(_ARRAY_REF_RE.search(text or ""))
 
 
+# nikto's cookie tests (000029 HttpOnly, 999961 Secure) print the page nikto was asking for when
+# it FIRST saw the cookie, and that page is often a name nikto made up (/backup.sql,
+# /site.tar.gz, /<the host's own address>.sql), a different one each run. Kept in the identity, it
+# made one cookie a brand-new finding on every scan: Command, Dec 21 2026 to Jan 2 2027, seven
+# "new" findings on three sites, all the cookie _hcc, each in that morning's email (Howie,
+# 2027-01-02: "It's pretty crappy"). It also put "/backup.sql" in the title of a finding that
+# has nothing to do with a backup. The problem is the COOKIE; the page is evidence, and stays in
+# the raw excerpt.
+_NIKTO_COOKIE_RE = re.compile(
+    r"^(?P<id>\[\d+\]\s+)?(?:/\S*:\s+)?"
+    r"(?P<what>Cookie\s+(?P<name>\S+)\s+created without the\s+(?P<flag>\w+)\s+flag)\b(?P<rest>.*)$",
+    re.I | re.S)
+
+
+def nikto_cookie(text):
+    """A nikto cookie line read apart, or None for any other line. PURE.
+
+    {'name', 'flag', 'what' ("Cookie _hcc created without the httponly flag"), 'identity'}.
+    `identity` is the line with the page replaced by "/": the exact text nikto prints when it
+    meets the cookie on the home page, so a finding already filed from there
+    (vpn.sciimage.com's webvpnlogin) keeps the id it has."""
+    m = _NIKTO_COOKIE_RE.match((text or "").strip())
+    if not m:
+        return None
+    return {"name": m["name"], "flag": m["flag"].lower(), "what": m["what"],
+            "identity": f"{m['id'] or ''}/: {m['what']}{m['rest']}"}
+
+
 def strip_volatile_tokens(text):
     """Replace run-varying tokens with a STABLE placeholder before slugging.
 
